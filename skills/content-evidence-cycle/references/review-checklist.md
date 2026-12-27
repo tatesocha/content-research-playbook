@@ -1,0 +1,22 @@
+# Copy into the existing project record
+
+Do not create a new board if one already governs the content.
+
+**Peer review:** niche/segment; channel; window; predeclared candidate rule (10 target); exclusions; relevant post
+format; timestamped public sources and metric/denominator; historical follower verification or UNKNOWN;
+contemporaneous baseline; comparable cohort limits; original pattern/hypothesis and confounders.
+
+**Weekly content unit:** stable ID; canonical source URL/revision; asset ID/revision/hash; rights/expiry evidence;
+exact claim/limitations; channel, placement, audience and one CTA; asset/claim statuses; reviewer + date; approval
+revision/channel; publication state and observed receipt/URL/time; estimated vs actual cost; dependent derivatives.
+
+**Weekly tally:** planned / reviewed / accepted / held / actually published; actual known total cost and accepted
+denominator; cost per accepted or UNKNOWN/undefined; checked/missed/unknown and last actual observation;
+unaffected work continuing; affected stale derivatives on hold.
+
+**Handoff:** existing project; repository commit and path (or no code); existing tracker item URL; existing board
+or document URL; artifact/source revisions; approvals and verified evidence; owner; next bounded gate and date;
+unverified boundaries. Preserve access permissions. Do not paste private details in public repos.
+
+Pass only on evidence of the intended disposition. A draft approval, scheduled publication or completed
+connector call is not a verified external outcome.

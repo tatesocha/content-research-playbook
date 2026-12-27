@@ -1,0 +1,25 @@
+---
+name: content-evidence-cycle
+description: Reviews early-stage peer content, weekly editorial output, and cross-tool campaign handoffs with comparable public evidence, source and rights checks, revision-specific acceptance, publication verification, and cost per accepted asset. Use for recurring research, content strategy and editorial review.
+---
+
+# Content evidence cycle
+
+Use the existing project board and canonical sources, never a parallel production queue. Read
+[the cycle](references/content-evidence-cycle.md) and [the dependency map](references/dependencies.md).
+For a concrete review use [the checklist](references/review-checklist.md); the [fictional example](examples/weekly-review.md)
+clarifies missing data, changed evidence and publication boundaries.
+
+1. Predeclare the niche, channel, time window, comparable formats, metric and 10-candidate peer study rule.
+   Timestamp evidence; do not claim historical follower size, relative performance or fastest growth without proof.
+2. Derive original channel-specific patterns and ideas, preserving source and rights evidence. No copying another
+   post, personal data collection, private scraping or autonomous outreach.
+3. Review canonical content/asset revision, claim, permissions and exact CTA. Hold only affected stale derivatives.
+   Distinguish checked/no change, missed, and unknown; separate accepted, scheduled and actually published.
+4. Update the existing board with reviewed outputs, known costs per accepted asset and outstanding unknowns.
+   Link a repository commit, existing tracker item and document, owner, exact dispositions and next gate.
+5. Stop at the reviewed handoff unless actual publishing, spend, provider use or communication is separately
+   authorized. A handoff or previous approval is not permission to replay an action. Report unavailable checks.
+
+Use the design and marketing skills in the dependency map for execution. Preserve original skill sources,
+and use project-approved evidence rather than embedding private campaign data or credentials in this playbook.

@@ -1,2 +1,12 @@
-# content-research-playbook
-Tool-agnostic research, content operations, evidence, review and handoff workflows.
+# Content & research playbook
+
+A private, model-neutral operating manual for portfolio research and editorial work. Start with [AGENTS.md](AGENTS.md); Claude loads [CLAUDE.md](CLAUDE.md). Any other tool can read the same files directly.
+
+## Start here
+- [Research evidence](skills/research-evidence/SKILL.md): original sources, claim ledger, publication-ready visual evidence.
+- [Competitive research](skills/competitive-research/SKILL.md): comparable peer cohorts and product/content opportunity analysis.
+- [Content evidence cycle](skills/content-evidence-cycle/SKILL.md): weekly review, original content, revisions and publication proof.
+- [Portfolio handoff](portfolio/HANDOFF.md): current canonical work and next gates.
+- [References](REFERENCES.md): design and engineering source repositories; use those skills rather than duplicating them.
+
+Copy the relevant [source ledger](templates/source-ledger.md), [weekly review](templates/weekly-board.md) or [handoff](templates/handoff.md) into the existing project record, not a new queue. Run `python3 scripts/check.py` to check this repository's structure and local links. This is a process check, not certification that a model followed it.
