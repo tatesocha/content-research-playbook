@@ -14,7 +14,7 @@ clarifies missing data, changed evidence and publication boundaries.
    Timestamp evidence; do not claim historical follower size, relative performance or fastest growth without proof.
 2. Derive original channel-specific patterns and ideas, preserving source and rights evidence. No copying another
    post, personal data collection, private scraping or autonomous outreach.
-3. For long-form research or derivatives, use the mandatory [exhibit ledger and release gate](../../templates/exhibit-ledger.md); verify each derivative preserves claim semantics and caveats rather than only visual similarity. Review canonical content/asset revision, claim, permissions and exact CTA. Hold only affected stale derivatives.
+3. For long-form research or derivatives, use the mandatory [exhibit ledger and release gate](../../templates/exhibit-ledger.md); verify each derivative preserves claim semantics and caveats rather than only visual similarity. Bind planned article/PDF/channel variants to the [machine-readable editorial evidence](../../templates/editorial-evidence.md) and exact render/verification receipt; record source correction, metric labels/units, figure numbers/rights and CTA parity. Review canonical content/asset revision, claim, permissions and exact CTA. Hold only affected stale derivatives.
    Distinguish checked/no change, missed, and unknown; separate accepted, scheduled and actually published.
 4. Update the existing board with reviewed outputs, known costs per accepted asset and outstanding unknowns.
    Link a repository commit, existing tracker item and document, owner, exact dispositions and next gate.
