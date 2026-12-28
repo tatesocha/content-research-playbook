@@ -2,6 +2,8 @@
 
 Use for long-form research and its approved derivatives alongside the [source ledger](source-ledger.md), [exhibit ledger](exhibit-ledger.md) and exact current design skill. This is an editorial consistency contract across portfolio companies, not a new content queue or a release approval.
 
+For full educational guides, reports, papers and substantive articles/decks, also complete the [publication depth review](publication-depth.md). Its additive plan/observation fields share this exact plan pin and existing output digest; use `--publication-depth`. Existing manifests without this scope retain their v1 behavior.
+
 ## Prepare and pin
 
 1. Copy the [fictional positive fixture](../tests/fixtures/editorial-evidence-positive.json) as a structural example, not as evidence. Replace **every** fictional source, ID, digest, decision and observation. Keep real project records private in the existing project tracker; don't commit customer data or credentials here.

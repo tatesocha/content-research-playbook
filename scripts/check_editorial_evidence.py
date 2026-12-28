@@ -140,11 +140,95 @@ def editorial_warnings(blocks, glossary):
                 warnings.append((key, "GLOSSARY:" + term))
     return warnings
 
-def validate(manifest, expected_plan_sha256):
-    fields(manifest, "schema plan sources metrics claims figures outputs glossary", "manifest")
+
+DEPTH_ROLES = {"SUBSTANTIVE", "COVER", "CHECKLIST", "EXHIBIT", "APPENDIX", "REFERENCE"}
+DEPTH_VALUE = {"WORKED_EXAMPLE", "DECISION", "EVIDENCE", "ACTION"}
+def validate_publication_depth(plan, manifest, expected, outputs, required):
+    declared = "publication_depth" in plan or "publication_depth" in manifest
+    if not (required or declared):
+        return
+    require("publication_depth" in plan and "publication_depth" in manifest,
+            "publication depth: frozen plan and actual observations required")
+    depth, actual = plan["publication_depth"], manifest["publication_depth"]
+    fields(depth, "author baseline outputs", "publication depth")
+    fields(actual, "reviewer outputs", "publication depth observations")
+    author=string(depth["author"], "depth author")
+    reviewer=string(actual["reviewer"], "depth independent reviewer")
+    require(author.casefold()!=reviewer.casefold(), "publication depth: fresh independent reviewer required")
+    baseline=depth["baseline"]
+    fields(baseline, "ref sha256 comparability", "depth baseline")
+    string(baseline["ref"], "comparable prior or peer publication reference")
+    digest(baseline["sha256"], "comparable baseline snapshot")
+    string(baseline["comparability"], "comparable reader need, scope and format")
+    planned=indexed(depth["outputs"], "depth planned outputs")
+    observed=indexed(actual["outputs"], "depth observed outputs")
+    full={key for key,row in expected.items() if row["mode"]=="FULL" and row["format"] in {"ARTICLE","PDF","DECK"}}
+    require(full and set(planned)==set(observed)==full, "publication depth: cover all planned FULL publications")
+    for key,row in planned.items():
+        fields(row, "id publication_size pages sections", key + " depth plan")
+        string(row["publication_size"], key + " exact publication size")
+        pages=row["pages"]
+        require(type(pages) is list and pages and len(pages)<=5000, key + ": missing planned physical pages or HTML bands")
+        page_ids=[ident(x,key+" page") for x in pages]
+        require(len(set(page_ids))==len(page_ids), key + ": duplicate planned page")
+        sections=indexed(row["sections"], key+" planned sections")
+        require(sections and any(x.get("role")=="SUBSTANTIVE" for x in sections.values()), key + ": substantive section missing")
+        used_blocks=[]; used_pages=set(); takeaways=[]
+        actual_blocks=indexed(outputs[key]["editorial_blocks"],key+" depth rendered blocks")
+        for sid, section in sections.items():
+            fields(section, "id role objective takeaway value_kind pages block_ids exception_reason", sid + " depth section")
+            role=choice(section["role"],DEPTH_ROLES,sid+" role")
+            string(section["objective"],sid+" reader objective")
+            string(section["takeaway"],sid+" expected reader takeaway")
+            used_pages|=ids(section["pages"],page_ids,sid+" page coverage",True)
+            block_ids=ids(section["block_ids"],expected[key]["editorial_block_ids"],sid+" block coverage",role=="SUBSTANTIVE")
+            used_blocks.extend(section["block_ids"])
+            if role=="SUBSTANTIVE":
+                choice(section["value_kind"],DEPTH_VALUE,sid+" substantive contribution")
+                require(any(actual_blocks[bid]["kind"] in {"BODY","CAPTION"} for bid in block_ids),sid+": substantive section cannot be heading/footer only")
+                require(section["exception_reason"] is None,sid+": substantive section cannot claim sparse exception")
+                takeaways.append(" ".join(section["takeaway"].casefold().split()))
+            else:
+                require(section["value_kind"] is None,sid+": sparse exception must not be reported as substantive contribution")
+                string(section["exception_reason"],sid+" intentional sparse section rationale")
+        require(len(set(takeaways))==len(takeaways),key+": repetitive substantive takeaway")
+        require(used_pages==set(page_ids),key+": unmapped planned page/band")
+        require(len(set(used_blocks))==len(used_blocks) and set(used_blocks)==set(expected[key]["editorial_block_ids"]),key+": exact editorial block coverage required")
+        result=observed[key]
+        fields(result,"id artifact_sha256 publication_size pages sections baseline_disposition baseline_observation approval_ref",key+" depth result")
+        require(result["artifact_sha256"]==outputs[key]["artifact_sha256"] and digest(result["artifact_sha256"],key+" exact artifact"),key+": depth artifact digest drift")
+        require(result["publication_size"]==row["publication_size"],key+": depth publication size drift")
+        disposition=choice(result["baseline_disposition"],{"PRESERVED","IMPROVED","TRADEOFF_ACCEPTED"},key+" depth baseline disposition")
+        string(result["baseline_observation"],key+" actual comparison to comparable baseline")
+        if disposition=="TRADEOFF_ACCEPTED": string(result["approval_ref"],key+" disclosed depth tradeoff approval")
+        else: require(result["approval_ref"] is None,key+": unexpected tradeoff approval")
+        seen_pages=indexed(result["pages"],key+" observed pages")
+        require(list(seen_pages)==page_ids,key+": actual ordered pages/bands must match frozen inventory")
+        for pid,page in seen_pages.items():
+            fields(page,"id capture_ref word_count pacing_ok break_observation",pid+" actual page")
+            string(page["capture_ref"],pid+" actual publication-size capture")
+            require(page["word_count"] is None or type(page["word_count"]) is int and 0<=page["word_count"]<=10**9,pid+": descriptive word count or null")
+            require(page["pacing_ok"] is True,pid+": artificial pagination or unresolved pacing")
+            string(page["break_observation"],pid+" actual page break or band pacing")
+        seen=indexed(result["sections"],key+" observed sections")
+        require(set(seen)==set(sections),key+": exact section observations required")
+        for sid, section in seen.items():
+            fields(section,"id pages block_ids observation evidence_ref takeaway_supported contribution_substantive non_repetitive sparse_exception_resolved",sid+" actual depth")
+            target=sections[sid]
+            require(section["pages"]==target["pages"] and section["block_ids"]==target["block_ids"],sid+": actual section coverage differs")
+            string(section["observation"],sid+" actual reader takeaway and content observed")
+            string(section["evidence_ref"],sid+" actual content/section capture")
+            require(section["takeaway_supported"] is True and section["non_repetitive"] is True,sid+": missing takeaway or repetitive filler")
+            if target["role"]=="SUBSTANTIVE":
+                require(section["contribution_substantive"] is True and section["sparse_exception_resolved"] is None,sid+": no substantive worked example, decision, evidence or action")
+            else:
+                require(section["sparse_exception_resolved"] is True and section["contribution_substantive"] is None,sid+": unexplained sparse exception")
+
+def validate(manifest, expected_plan_sha256, publication_depth=False):
+    fields(manifest, "schema plan sources metrics claims figures outputs glossary" + (" publication_depth" if "publication_depth" in manifest else ""), "manifest")
     require(manifest["schema"] == SCHEMA, "unknown schema")
     plan = manifest["plan"]
-    fields(plan, "revision as_of canonical_sha256 canonical_output_id outputs", "plan")
+    fields(plan, "revision as_of canonical_sha256 canonical_output_id outputs" + (" publication_depth" if "publication_depth" in plan else ""), "plan")
     require(type(plan["revision"]) is str and re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", plan["revision"]), "invalid revision")
     as_of = iso_date(plan["as_of"], "as_of")
     require(canonical_hash(plan) == digest(expected_plan_sha256, "expected plan"), "plan digest mismatch")
@@ -343,17 +427,19 @@ def validate(manifest, expected_plan_sha256):
                 holds.append((key, w))
             else:
                 string(reasons[w], "reviewed warning reason")
+    validate_publication_depth(plan, manifest, expected, outputs, publication_depth)
     return sorted(set(holds))
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest")
     parser.add_argument("--expected-plan-sha256", required=True)
+    parser.add_argument("--publication-depth", action="store_true", help="Require full publication depth and pacing observation.")
     args = parser.parse_args(argv)
     try:
         with Path(args.manifest).open("rb") as f:
             manifest = read(f.read(MAX_BYTES + 1))
-        holds = validate(manifest, args.expected_plan_sha256)
+        holds = validate(manifest, args.expected_plan_sha256, args.publication_depth)
     except (ValueError, TypeError, KeyError, ArithmeticError, OSError, RecursionError) as exc:
         print(json.dumps({"status": "HOLD", "error": str(exc)}))
         return 2
