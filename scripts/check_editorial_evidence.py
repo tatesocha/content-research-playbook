@@ -18,10 +18,11 @@ MAX_BYTES = 1_000_000
 SCHEMA = "editorial-evidence/v1"
 STATES = {"OBSERVED", "REPORTED", "INFERRED", "FORECAST", "SYNTHETIC", "CONCEPTUAL", "UNKNOWN"}
 UNITS = {"count", "ratio", "percent", "percentage_point", "currency", "currency_per_unit", "minute", "second"}
-FORMATS = {"ARTICLE", "PDF", "CHANNEL"}
+FORMATS = {"ARTICLE", "PDF", "DECK", "CHANNEL"}
 SEMANTIC = {
     "ARTICLE": {"headings", "tables", "chart_equivalent", "reading_order", "link_targets", "locale_layout", "narrow_viewport", "indexing"},
     "PDF": {"headings", "tables", "chart_equivalent", "reading_order", "link_targets", "tags", "locale_layout"},
+    "DECK": {"headings", "tables", "chart_equivalent", "reading_order", "link_targets", "locale_layout", "slide_render"},
     "CHANNEL": {"chart_equivalent", "reading_order", "link_targets", "locale_layout"},
 }
 OPTIONAL_NA = {"tables", "chart_equivalent"}
@@ -143,7 +144,7 @@ def validate(manifest, expected_plan_sha256):
     fields(manifest, "schema plan sources metrics claims figures outputs glossary", "manifest")
     require(manifest["schema"] == SCHEMA, "unknown schema")
     plan = manifest["plan"]
-    fields(plan, "revision as_of canonical_sha256 outputs", "plan")
+    fields(plan, "revision as_of canonical_sha256 canonical_output_id outputs", "plan")
     require(type(plan["revision"]) is str and re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", plan["revision"]), "invalid revision")
     as_of = iso_date(plan["as_of"], "as_of")
     require(canonical_hash(plan) == digest(expected_plan_sha256, "expected plan"), "plan digest mismatch")
@@ -256,15 +257,22 @@ def validate(manifest, expected_plan_sha256):
     expected = indexed(plan["outputs"], "planned outputs")
     outputs = indexed(manifest["outputs"], "actual outputs")
     require(expected and set(expected) == set(outputs), "missing/extra output")
-    require(sum(o.get("format") == "ARTICLE" for o in expected.values()) == 1, "exactly one canonical article required")
+    primary_id = ident(plan["canonical_output_id"], "canonical output ID")
+    require(primary_id in expected and expected[primary_id].get("format") in {"ARTICLE", "PDF", "DECK"}
+            and expected[primary_id].get("mode") == "FULL", "canonical article/PDF/deck must be planned as FULL")
+    primary_claims = ids(expected[primary_id].get("claim_ids"), claims, "canonical claims")
+    primary_figures = ids(expected[primary_id].get("figure_ids"), figures, "canonical figures")
     live_claims = set(claims) - superseded
     for key, p in expected.items():
-        fields(p, "id format locale cta claim_ids figure_ids editorial_block_ids", key)
+        fields(p, "id format mode locale cta claim_ids figure_ids editorial_block_ids", key)
         fmt = choice(p["format"], FORMATS, key)
+        mode = choice(p["mode"], {"FULL", "EXCERPT"}, key + " mode")
         require(type(p["locale"]) is str and re.fullmatch(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*", p["locale"]), key + ": invalid locale tag")
         if p["cta"] is not None: source_url(p["cta"], allow_fragment=True)
         pc = ids(p["claim_ids"], claims, key + " planned claims")
         pf = ids(p["figure_ids"], figures, key + " planned figures")
+        require((pc == primary_claims and pf == primary_figures) if mode == "FULL" else
+                (pc <= primary_claims and pf <= primary_figures), key + ": canonical FULL/EXCERPT parity mismatch")
         if pc - live_claims:
             holds.append((key, "STALE_CLAIM"))
         if pc & unresolved:
@@ -273,8 +281,8 @@ def validate(manifest, expected_plan_sha256):
             holds.append((key, "STALE_FIGURE"))
         require(all(set(figures[i]["claim_ids"]) <= pc for i in pf), key + ": figure claim not included in output")
         o = outputs[key]
-        fields(o, "id revision as_of format locale cta artifact_sha256 status reason claims figures semantic editorial_blocks reviewed_warning_reasons", key)
-        for n in ("format", "locale", "cta"):
+        fields(o, "id revision as_of format mode locale cta artifact_sha256 status reason claims figures semantic editorial_blocks reviewed_warning_reasons", key)
+        for n in ("format", "mode", "locale", "cta"):
             require(o[n] == p[n], key + ": output " + n + " differs")
         require(o["revision"] == plan["revision"] and o["as_of"] == plan["as_of"], key + ": stale artifact revision/date")
         choice(o["status"], {"PASS", "HOLD", "UNKNOWN", "NOT_RUN"}, key)
