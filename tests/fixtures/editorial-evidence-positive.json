@@ -24,7 +24,8 @@
           "CAP1",
           "B1",
           "FT1"
-        ]
+        ],
+        "mode": "FULL"
       },
       {
         "id": "PRINT",
@@ -45,7 +46,8 @@
           "CAP1",
           "B1",
           "FT1"
-        ]
+        ],
+        "mode": "FULL"
       },
       {
         "id": "SOCIAL",
@@ -63,9 +65,11 @@
           "CAP1",
           "B1",
           "FT1"
-        ]
+        ],
+        "mode": "EXCERPT"
       }
-    ]
+    ],
+    "canonical_output_id": "WEB"
   },
   "sources": [
     {
@@ -463,7 +467,8 @@
         }
       ],
       "reviewed_warning_reasons": {},
-      "as_of": "2026-12-27"
+      "as_of": "2026-12-27",
+      "mode": "FULL"
     },
     {
       "id": "PRINT",
@@ -630,7 +635,8 @@
         }
       ],
       "reviewed_warning_reasons": {},
-      "as_of": "2026-12-27"
+      "as_of": "2026-12-27",
+      "mode": "FULL"
     },
     {
       "id": "SOCIAL",
@@ -719,7 +725,8 @@
         }
       ],
       "reviewed_warning_reasons": {},
-      "as_of": "2026-12-27"
+      "as_of": "2026-12-27",
+      "mode": "EXCERPT"
     }
   ],
   "glossary": {
