@@ -14,6 +14,8 @@ revision/channel; publication state and observed receipt/URL/time; estimated vs 
 
 **SPICED (applicable buyer work only):** [private discovery inventory](../../../templates/marketing-distinctiveness.md); five dated evidence fields, rational/emotional impact separated, real customer deadline plus consequence or UNKNOWN, decision criteria/roles/process distinct from CTA. Mark unsupported facts HOLD for the proposed claim, preserve shared controls and consumer scope, no inferred intent/score or contact.
 
+**AI interaction or consequential AI output (when applicable):** exact [design companion pin](dependencies.md); private plan with source/candidate revision, role, affected state/output IDs, claim and actual authority, known/unknown outcome, intended safe next action, preserved input, independent participant observation before hints, first observable misunderstanding and smallest correction, before/after retest and missing boundary. For creative proxy reviews, record hard validity separately from human taste/brand rubric; attractive invalid output stays HOLD, unconventional eligible output not rejected for prettiness alone. Link engineering's existing evaluation/calibration evidence, not a new score. Record actual reviewer and environment; synthetic walkthrough, author or AI-simulated user is not independent human evidence, audience demand or release authority. No contact, provider calls or spend by implication.
+
 **Weekly tally:** planned / reviewed / accepted / held / actually published; actual known total cost and accepted
 denominator; cost per accepted or UNKNOWN/undefined; checked/missed/unknown and last actual observation;
 unaffected work continuing; affected stale derivatives on hold.
