@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests/fixtures/editorial-evidence-positive.json"
 CLI = ROOT / "scripts/check_editorial_evidence.py"
-PIN = "c2e1dff80cc8630a5631743f482f95fc816aee9676f2f5a3917f545aa3e72d5a"
+PIN = "fabd0b3cb8ef2d9e260bdce68aff26efba09d3f02d6ff8092a1d93850c43999d"
 
 def hash_json(x):
     return hashlib.sha256(json.dumps(x, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode()).hexdigest()
@@ -79,6 +79,22 @@ def cases(fixture):
         out["claims"][3]["values"][0]["value"]="0"
     yield ("P07-known-zero-is-not-unknown",m,repin(m),0,None)
     m = copy.deepcopy(fixture)
+    m["plan"]["outputs"][1]["claim_ids"].remove("C4")
+    m["outputs"][1]["claims"] = m["outputs"][1]["claims"][:3]
+    yield ("N37-full-PDF-missing-claim",m,repin(m),2,None)
+    m = copy.deepcopy(fixture)
+    m["plan"]["outputs"][0]["claim_ids"].remove("C4")
+    m["outputs"][0]["claims"] = m["outputs"][0]["claims"][:3]
+    m["plan"]["outputs"][1]["mode"] = m["outputs"][1]["mode"] = "EXCERPT"
+    yield ("N38-derivative-claim-outside-canonical",m,repin(m),2,None)
+    m = copy.deepcopy(fixture)
+    m["plan"]["canonical_output_id"] = "PRINT"; m["plan"]["outputs"] = [m["plan"]["outputs"][1]]; m["outputs"] = [m["outputs"][1]]
+    yield ("P08-standalone-PDF",m,repin(m),0,None)
+    m = copy.deepcopy(m)
+    m["plan"]["outputs"][0]["format"] = m["outputs"][0]["format"] = "DECK"
+    m["outputs"][0]["semantic"]["slide_render"] = m["outputs"][0]["semantic"].pop("tags")
+    yield ("P09-standalone-deck",m,repin(m),0,None)
+    m = copy.deepcopy(fixture)
     m["outputs"][0]["editorial_blocks"][0]["text"] = "ALL CAPS HEADLINE"
     m["outputs"][0]["reviewed_warning_reasons"]["H1:HEADING_CASE"] = "Intentional quoted label reviewed by editor."
     yield ("P04-reviewed-exception",m,PIN,0,None)
@@ -101,7 +117,7 @@ def cases(fixture):
 class EditorialEvidenceTest(unittest.TestCase):
     def test_frozen_cli_cases(self):
         fixture = json.loads(FIXTURE.read_text())
-        expected_ids = ["P01-positive-article-pdf-channel","P02-glossary-substring-no-trigger","P03-heading-acronym-no-trigger","N01-plan-shrink","N02-canonical-evidence-drift","N03-missing-source-locator","N04-sample-count-mismatch","N05-ratio-mismatch","N06-zero-denominator","N07-pp-unit-mismatch","N08-fx-rate-mismatch","N09-fx-future-date","N10-unknown-is-not-zero","N11-duplicate-source-ID","N12-output-missing","N13-claim-category-drift","N14-claim-qualification-drift","N15-currency-drift","N16-value-drift","N17-CTA-drift","N18-rights-drift","N19-figure-number-drift","N20-revision-drift","N21-missing-chart-equivalent","N22-unobserved-PDF-tags","N23-heading-case","N24-exact-glossary","N25-duplicate-caption","N26-missing-editorial-block","N31-clipped-mobile","N32-overlong-footer","N33-metric-label-drift","N34-figure-evidence-label-drift","P05-concise-footer-no-trigger","N35-date-parity","N36-FX-original-currency-parity","P06-exact-CTA-anchor","P07-known-zero-is-not-unknown","P04-reviewed-exception","N27-selective-unresolved-contradiction","N28-selective-stale-correction","N29-correction-cycle","N30-not-run-PDF"]
+        expected_ids = ["P01-positive-article-pdf-channel","P02-glossary-substring-no-trigger","P03-heading-acronym-no-trigger","N01-plan-shrink","N02-canonical-evidence-drift","N03-missing-source-locator","N04-sample-count-mismatch","N05-ratio-mismatch","N06-zero-denominator","N07-pp-unit-mismatch","N08-fx-rate-mismatch","N09-fx-future-date","N10-unknown-is-not-zero","N11-duplicate-source-ID","N12-output-missing","N13-claim-category-drift","N14-claim-qualification-drift","N15-currency-drift","N16-value-drift","N17-CTA-drift","N18-rights-drift","N19-figure-number-drift","N20-revision-drift","N21-missing-chart-equivalent","N22-unobserved-PDF-tags","N23-heading-case","N24-exact-glossary","N25-duplicate-caption","N26-missing-editorial-block","N31-clipped-mobile","N32-overlong-footer","N33-metric-label-drift","N34-figure-evidence-label-drift","P05-concise-footer-no-trigger","N35-date-parity","N36-FX-original-currency-parity","P06-exact-CTA-anchor","P07-known-zero-is-not-unknown","N37-full-PDF-missing-claim","N38-derivative-claim-outside-canonical","P08-standalone-PDF","P09-standalone-deck","P04-reviewed-exception","N27-selective-unresolved-contradiction","N28-selective-stale-correction","N29-correction-cycle","N30-not-run-PDF"]
         planned = list(cases(fixture))
         self.assertEqual([row[0] for row in planned], expected_ids)
         with tempfile.TemporaryDirectory() as directory:
