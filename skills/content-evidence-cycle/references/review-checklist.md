@@ -10,6 +10,8 @@ contemporaneous baseline; comparable cohort limits; original pattern/hypothesis 
 exact claim/limitations; channel, placement, audience and one CTA; asset/claim statuses; reviewer + date; approval
 revision/channel; publication state and observed receipt/URL/time; estimated vs actual cost; dependent derivatives.
 
+**Marketing distinctiveness (when applicable):** [inventory](../../../templates/marketing-distinctiveness.md); scope/section, exact before and candidate, brand voice and situational tone, sibling/peer collision with labels masked for review only, specific object/action/evidence, KEEP/change/HOLD with reason, preservation and reader/render boundaries. Standard useful CTA, privacy, status and navigation do not require novelty; avoid speculative proof.
+
 **Weekly tally:** planned / reviewed / accepted / held / actually published; actual known total cost and accepted
 denominator; cost per accepted or UNKNOWN/undefined; checked/missed/unknown and last actual observation;
 unaffected work continuing; affected stale derivatives on hold.
