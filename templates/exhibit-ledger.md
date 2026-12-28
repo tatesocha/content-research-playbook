@@ -26,6 +26,8 @@ Planned figure IDs / omitted figures with rationale:
 - Semantic / accessibility / visual / rights / independent review statuses with specific failure/unknown and correction:
 - Disposition: PASS / HOLD / OMIT_WITH_RATIONALE. Retain excluded and failed entries in the ledger.
 
+Use the [machine-readable editorial evidence](editorial-evidence.md) for stable claim/source/metric IDs and article/PDF/channel parity. This ledger remains the reader-facing visual-design review, not a replacement for arithmetic replay or a rendered evidence receipt.
+
 ## Whole-artifact gate
 
 1. Planned exhibit IDs match actual exhibits in the exact exported artifact; no missing, duplicate or newly unsupported visuals. Every chart value, denominator, unit and caveat agrees with the source and adjacent prose. Unmeasured relationships are qualitative; no misleading plotted scale, causal edge or false quantitative impression.

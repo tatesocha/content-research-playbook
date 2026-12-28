@@ -1,0 +1,742 @@
+{
+  "schema": "editorial-evidence/v1",
+  "plan": {
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "as_of": "2026-12-27",
+    "canonical_sha256": "a662c05a8fd2564e444cc58ef7e5491b9bce093690b3b0e56e84b4b058887971",
+    "outputs": [
+      {
+        "id": "WEB",
+        "format": "ARTICLE",
+        "locale": "en-US",
+        "cta": "https://example.org/research",
+        "claim_ids": [
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "figure_ids": [
+          "F1"
+        ],
+        "editorial_block_ids": [
+          "H1",
+          "CAP1",
+          "B1",
+          "FT1"
+        ],
+        "mode": "FULL"
+      },
+      {
+        "id": "PRINT",
+        "format": "PDF",
+        "locale": "en-US",
+        "cta": "https://example.org/research",
+        "claim_ids": [
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "figure_ids": [
+          "F1"
+        ],
+        "editorial_block_ids": [
+          "H1",
+          "CAP1",
+          "B1",
+          "FT1"
+        ],
+        "mode": "FULL"
+      },
+      {
+        "id": "SOCIAL",
+        "format": "CHANNEL",
+        "locale": "en-US",
+        "cta": "https://example.org/research",
+        "claim_ids": [
+          "C1"
+        ],
+        "figure_ids": [
+          "F1"
+        ],
+        "editorial_block_ids": [
+          "H1",
+          "CAP1",
+          "B1",
+          "FT1"
+        ],
+        "mode": "EXCERPT"
+      }
+    ],
+    "canonical_output_id": "WEB"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://example.org/research",
+      "locator": "Synthetic fixture, table A",
+      "revision": "fixture-v1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "published": "2026-12-20",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "metrics": [
+    {
+      "definition": "Hypothetical metric",
+      "status": "SYNTHETIC",
+      "population": "Synthetic paired cases",
+      "period": "2026-12-01 to 2026-12-20",
+      "aggregation": "Fixture only",
+      "sample_coverage": {
+        "eligible": 12,
+        "observed": 10,
+        "missing": 2,
+        "unknown_reason": null
+      },
+      "exclusions": "Two missing cases",
+      "uncertainty": "Illustrative only",
+      "source_ids": [
+        "S1"
+      ],
+      "input_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "unknown_reason": null,
+      "id": "M_COST",
+      "value": "2.5",
+      "unit": "currency_per_unit",
+      "currency": "USD",
+      "derivation": {
+        "kind": "RATIO",
+        "numerator": "25",
+        "denominator": "10",
+        "numerator_unit": "USD",
+        "denominator_unit": "asset",
+        "rounding_places": 2,
+        "fx_currency": null,
+        "fx_date": null,
+        "fx_source_id": null
+      },
+      "label": "Cost per accepted asset"
+    },
+    {
+      "definition": "Hypothetical metric",
+      "status": "SYNTHETIC",
+      "population": "Synthetic paired cases",
+      "period": "2026-12-01 to 2026-12-20",
+      "aggregation": "Fixture only",
+      "sample_coverage": {
+        "eligible": 12,
+        "observed": 10,
+        "missing": 2,
+        "unknown_reason": null
+      },
+      "exclusions": "Two missing cases",
+      "uncertainty": "Illustrative only",
+      "source_ids": [
+        "S1"
+      ],
+      "input_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "unknown_reason": null,
+      "id": "M_PP",
+      "value": "15",
+      "unit": "percentage_point",
+      "currency": null,
+      "derivation": {
+        "kind": "PERCENTAGE_POINT",
+        "numerator": "70",
+        "denominator": "55",
+        "numerator_unit": "percent",
+        "denominator_unit": "percent",
+        "rounding_places": 2,
+        "fx_currency": null,
+        "fx_date": null,
+        "fx_source_id": null
+      },
+      "label": "Acceptance change (percentage points)"
+    },
+    {
+      "definition": "Hypothetical metric",
+      "status": "SYNTHETIC",
+      "population": "Synthetic paired cases",
+      "period": "2026-12-01 to 2026-12-20",
+      "aggregation": "Fixture only",
+      "sample_coverage": {
+        "eligible": 12,
+        "observed": 10,
+        "missing": 2,
+        "unknown_reason": null
+      },
+      "exclusions": "Two missing cases",
+      "uncertainty": "Illustrative only",
+      "source_ids": [
+        "S1"
+      ],
+      "input_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "unknown_reason": null,
+      "id": "M_FX",
+      "value": "110",
+      "unit": "currency",
+      "currency": "USD",
+      "derivation": {
+        "kind": "FX",
+        "numerator": "100",
+        "denominator": "1.1",
+        "numerator_unit": "EUR",
+        "denominator_unit": "USD/EUR",
+        "rounding_places": 2,
+        "fx_currency": "EUR",
+        "fx_date": "2026-12-21",
+        "fx_source_id": "S1"
+      },
+      "label": "USD equivalent"
+    },
+    {
+      "definition": "Hypothetical metric",
+      "status": "UNKNOWN",
+      "population": "Synthetic paired cases",
+      "period": "2026-12-01 to 2026-12-20",
+      "aggregation": "Fixture only",
+      "sample_coverage": {
+        "eligible": null,
+        "observed": null,
+        "missing": null,
+        "unknown_reason": "No observation"
+      },
+      "exclusions": "Two missing cases",
+      "uncertainty": "Illustrative only",
+      "source_ids": [
+        "S1"
+      ],
+      "input_sha256": null,
+      "unknown_reason": "No observed count",
+      "id": "M_MISSING",
+      "value": null,
+      "unit": "count",
+      "currency": null,
+      "derivation": null,
+      "label": "Observed count"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Hypothetical fixture claim 1",
+      "qualification": "Synthetic illustration; not performance.",
+      "category": "SYNTHETIC",
+      "source_ids": [
+        "S1"
+      ],
+      "metric_ids": [
+        "M_COST"
+      ],
+      "contradictions": [],
+      "resolution": null,
+      "supersedes": null,
+      "correction_reason": null
+    },
+    {
+      "id": "C2",
+      "text": "Hypothetical fixture claim 2",
+      "qualification": "Synthetic illustration; not performance.",
+      "category": "SYNTHETIC",
+      "source_ids": [
+        "S1"
+      ],
+      "metric_ids": [
+        "M_PP"
+      ],
+      "contradictions": [],
+      "resolution": null,
+      "supersedes": null,
+      "correction_reason": null
+    },
+    {
+      "id": "C3",
+      "text": "Hypothetical fixture claim 3",
+      "qualification": "Synthetic illustration; not performance.",
+      "category": "SYNTHETIC",
+      "source_ids": [
+        "S1"
+      ],
+      "metric_ids": [
+        "M_FX"
+      ],
+      "contradictions": [],
+      "resolution": null,
+      "supersedes": null,
+      "correction_reason": null
+    },
+    {
+      "id": "C4",
+      "text": "Hypothetical fixture claim 4",
+      "qualification": "Unknown, not zero.",
+      "category": "UNKNOWN",
+      "source_ids": [
+        "S1"
+      ],
+      "metric_ids": [
+        "M_MISSING"
+      ],
+      "contradictions": [],
+      "resolution": null,
+      "supersedes": null,
+      "correction_reason": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "F1",
+      "number": "1",
+      "source_asset_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "rights_id": "FIXTURE-OWNED",
+      "claim_ids": [
+        "C1"
+      ],
+      "label": "Illustrative cost per accepted asset"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "WEB",
+      "format": "ARTICLE",
+      "locale": "en-US",
+      "cta": "https://example.org/research",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "artifact_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "status": "PASS",
+      "reason": null,
+      "claims": [
+        {
+          "id": "C1",
+          "category": "SYNTHETIC",
+          "rendered_text": "Hypothetical fixture claim 1",
+          "qualification": "Synthetic illustration; not performance.",
+          "source_ids": [
+            "S1"
+          ],
+          "values": [
+            {
+              "id": "M_COST",
+              "value": "2.5",
+              "unit": "currency_per_unit",
+              "currency": "USD",
+              "label": "Cost per accepted asset",
+              "rendered_label": "Cost per accepted asset",
+              "fx_original_currency": null,
+              "fx_date": null
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "category": "SYNTHETIC",
+          "rendered_text": "Hypothetical fixture claim 2",
+          "qualification": "Synthetic illustration; not performance.",
+          "source_ids": [
+            "S1"
+          ],
+          "values": [
+            {
+              "id": "M_PP",
+              "value": "15",
+              "unit": "percentage_point",
+              "currency": null,
+              "label": "Acceptance change (percentage points)",
+              "rendered_label": "Acceptance change (percentage points)",
+              "fx_original_currency": null,
+              "fx_date": null
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "category": "SYNTHETIC",
+          "rendered_text": "Hypothetical fixture claim 3",
+          "qualification": "Synthetic illustration; not performance.",
+          "source_ids": [
+            "S1"
+          ],
+          "values": [
+            {
+              "id": "M_FX",
+              "value": "110",
+              "unit": "currency",
+              "currency": "USD",
+              "label": "USD equivalent",
+              "rendered_label": "USD equivalent",
+              "fx_original_currency": "EUR",
+              "fx_date": "2026-12-21"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "category": "UNKNOWN",
+          "rendered_text": "Hypothetical fixture claim 4",
+          "qualification": "Unknown, not zero.",
+          "source_ids": [
+            "S1"
+          ],
+          "values": [
+            {
+              "id": "M_MISSING",
+              "value": null,
+              "unit": "count",
+              "currency": null,
+              "label": "Observed count",
+              "rendered_label": "Observed count",
+              "fx_original_currency": null,
+              "fx_date": null
+            }
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "F1",
+          "number": "1",
+          "source_asset_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "rights_id": "FIXTURE-OWNED",
+          "derivative_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "label": "Illustrative cost per accepted asset"
+        }
+      ],
+      "semantic": {
+        "headings": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "tables": {
+          "status": "NA",
+          "evidence_sha256": null,
+          "reason": "No table in fixture"
+        },
+        "chart_equivalent": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "reading_order": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "link_targets": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "locale_layout": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "indexing": {
+          "status": "UNKNOWN",
+          "evidence_sha256": null,
+          "reason": "No Search Console observation"
+        },
+        "narrow_viewport": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        }
+      },
+      "editorial_blocks": [
+        {
+          "id": "H1",
+          "kind": "HEADING",
+          "text": "AI"
+        },
+        {
+          "id": "CAP1",
+          "kind": "CAPTION",
+          "text": "Illustrative evidence only"
+        },
+        {
+          "id": "B1",
+          "kind": "BODY",
+          "text": "Onbrand is used as a placeholder in this fictional fixture."
+        },
+        {
+          "id": "FT1",
+          "kind": "FOOTER",
+          "text": "Research edition · 01"
+        }
+      ],
+      "reviewed_warning_reasons": {},
+      "as_of": "2026-12-27",
+      "mode": "FULL"
+    },
+    {
+      "id": "PRINT",
+      "format": "PDF",
+      "locale": "en-US",
+      "cta": "https://example.org/research",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "artifact_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "status": "PASS",
+      "reason": null,
+      "claims": [
+        {
+          "id": "C1",
+          "category": "SYNTHETIC",
+          "rendered_text": "Hypothetical fixture claim 1",
+          "qualification": "Synthetic illustration; not performance.",
+          "source_ids": [
+            "S1"
+          ],
+          "values": [
+            {
+              "id": "M_COST",
+              "value": "2.5",
+              "unit": "currency_per_unit",
+              "currency": "USD",
+              "label": "Cost per accepted asset",
+              "rendered_label": "Cost per accepted asset",
+              "fx_original_currency": null,
+              "fx_date": null
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "category": "SYNTHETIC",
+          "rendered_text": "Hypothetical fixture claim 2",
+          "qualification": "Synthetic illustration; not performance.",
+          "source_ids": [
+            "S1"
+          ],
+          "values": [
+            {
+              "id": "M_PP",
+              "value": "15",
+              "unit": "percentage_point",
+              "currency": null,
+              "label": "Acceptance change (percentage points)",
+              "rendered_label": "Acceptance change (percentage points)",
+              "fx_original_currency": null,
+              "fx_date": null
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "category": "SYNTHETIC",
+          "rendered_text": "Hypothetical fixture claim 3",
+          "qualification": "Synthetic illustration; not performance.",
+          "source_ids": [
+            "S1"
+          ],
+          "values": [
+            {
+              "id": "M_FX",
+              "value": "110",
+              "unit": "currency",
+              "currency": "USD",
+              "label": "USD equivalent",
+              "rendered_label": "USD equivalent",
+              "fx_original_currency": "EUR",
+              "fx_date": "2026-12-21"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "category": "UNKNOWN",
+          "rendered_text": "Hypothetical fixture claim 4",
+          "qualification": "Unknown, not zero.",
+          "source_ids": [
+            "S1"
+          ],
+          "values": [
+            {
+              "id": "M_MISSING",
+              "value": null,
+              "unit": "count",
+              "currency": null,
+              "label": "Observed count",
+              "rendered_label": "Observed count",
+              "fx_original_currency": null,
+              "fx_date": null
+            }
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "F1",
+          "number": "1",
+          "source_asset_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "rights_id": "FIXTURE-OWNED",
+          "derivative_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "label": "Illustrative cost per accepted asset"
+        }
+      ],
+      "semantic": {
+        "headings": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "tables": {
+          "status": "NA",
+          "evidence_sha256": null,
+          "reason": "No table in fixture"
+        },
+        "chart_equivalent": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "reading_order": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "link_targets": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "tags": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "locale_layout": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        }
+      },
+      "editorial_blocks": [
+        {
+          "id": "H1",
+          "kind": "HEADING",
+          "text": "AI"
+        },
+        {
+          "id": "CAP1",
+          "kind": "CAPTION",
+          "text": "Illustrative evidence only"
+        },
+        {
+          "id": "B1",
+          "kind": "BODY",
+          "text": "Onbrand is used as a placeholder in this fictional fixture."
+        },
+        {
+          "id": "FT1",
+          "kind": "FOOTER",
+          "text": "Research edition · 01"
+        }
+      ],
+      "reviewed_warning_reasons": {},
+      "as_of": "2026-12-27",
+      "mode": "FULL"
+    },
+    {
+      "id": "SOCIAL",
+      "format": "CHANNEL",
+      "locale": "en-US",
+      "cta": "https://example.org/research",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "artifact_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "status": "PASS",
+      "reason": null,
+      "claims": [
+        {
+          "id": "C1",
+          "category": "SYNTHETIC",
+          "rendered_text": "Hypothetical fixture claim 1",
+          "qualification": "Synthetic illustration; not performance.",
+          "source_ids": [
+            "S1"
+          ],
+          "values": [
+            {
+              "id": "M_COST",
+              "value": "2.5",
+              "unit": "currency_per_unit",
+              "currency": "USD",
+              "label": "Cost per accepted asset",
+              "rendered_label": "Cost per accepted asset",
+              "fx_original_currency": null,
+              "fx_date": null
+            }
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "F1",
+          "number": "1",
+          "source_asset_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "rights_id": "FIXTURE-OWNED",
+          "derivative_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "label": "Illustrative cost per accepted asset"
+        }
+      ],
+      "semantic": {
+        "chart_equivalent": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "reading_order": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "link_targets": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        },
+        "locale_layout": {
+          "status": "PASS",
+          "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "reason": null
+        }
+      },
+      "editorial_blocks": [
+        {
+          "id": "H1",
+          "kind": "HEADING",
+          "text": "AI"
+        },
+        {
+          "id": "CAP1",
+          "kind": "CAPTION",
+          "text": "Illustrative evidence only"
+        },
+        {
+          "id": "B1",
+          "kind": "BODY",
+          "text": "Onbrand is used as a placeholder in this fictional fixture."
+        },
+        {
+          "id": "FT1",
+          "kind": "FOOTER",
+          "text": "Research edition · 01"
+        }
+      ],
+      "reviewed_warning_reasons": {},
+      "as_of": "2026-12-27",
+      "mode": "EXCERPT"
+    }
+  ],
+  "glossary": {
+    "forbidden_terms": [
+      "OnBrand"
+    ],
+    "uppercase_exceptions": [
+      "AI",
+      "USD"
+    ],
+    "max_footer_chars": 100
+  }
+}
