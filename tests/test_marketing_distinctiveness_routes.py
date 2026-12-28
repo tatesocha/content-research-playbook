@@ -22,6 +22,20 @@ class MarketingReviewRoutes(unittest.TestCase):
         self.assertEqual(len(pins), 1)
         self.assertIn(f"/tree/{pins[0]}/skills/studio/website-art-director", mapping)
 
+    def test_spiced_extension_uses_same_pinned_review_and_negative_controls(self):
+        mapping = (ROOT / "skills/content-evidence-cycle/references/dependencies.md").read_text()
+        pins = re.findall(r"/blob/([0-9a-f]{40})/skills/design/artifact-preflight/references/(?:spiced-marketing|marketing-distinctiveness)\.md", mapping)
+        self.assertEqual(len(pins), 2)
+        self.assertEqual(len(set(pins)), 1)
+        inventory = (ROOT / "templates/marketing-distinctiveness.md").read_text()
+        for token in ("Situation", "Pain", "Impact", "Critical Event", "Decision",
+                      "UNKNOWN", "HOLD", "No seller countdown", "actually expressed emotional",
+                      "not buying authority", "Operational labels", "No automated scoring"):
+            self.assertIn(token, inventory)
+        for path in ("AGENTS.md", "README.md", "skills/content-evidence-cycle/SKILL.md",
+                     "skills/content-evidence-cycle/references/review-checklist.md"):
+            self.assertIn("SPICED", (ROOT / path).read_text(), path)
+
 
 if __name__ == "__main__":
     unittest.main()
