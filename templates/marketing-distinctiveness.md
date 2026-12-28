@@ -9,6 +9,20 @@ Use for an explicit marketing-copy or company-family sameness audit, or a substa
 - Freeze the actual route + section inventory across the family before audit; classify persuasion, proof, transactional, reference, shared utility/legal/access/status. Preserve completed work and variables outside the requested scope.
 - Peer references: use original public material, exact locator/access date, what mechanism helps this audience, counterexample and why it is transferable. No copied wording, images, unlicensed assets, trend-based performance assertions or user-data collection.
 
+## SPICED discovery (when materially relevant, private only)
+
+Use this optional extension for buyer research, meaningful positioning/offer/marketing changes, sales enablement or applicable commercial lifecycle handoff; read the pinned canonical [companion](../skills/content-evidence-cycle/references/dependencies.md). Keep the original evidence ledger and existing project board; not a new CRM, score or public questionnaire. For each row record: field, exact dated source, evidence status (VERIFIED within scope / INFERENCE / UNKNOWN / HOLD), observation or hypothesis, conflict/limitation, next neutral question or proof. Record revision, authorized audience, owner and access scope. Revisit on handoff or changed priorities.
+
+| Field | Evidence to carry |
+| --- | --- |
+| Situation | Current role/workflow, alternative and constraint; sample persona is not customer evidence. |
+| Pain | Observed friction/failure in that workflow. |
+| Impact | Separate rational metric, baseline/units/period and limits from actually expressed emotional stakes. Hypothetical or absent impact is not observed. |
+| Critical Event | Known customer milestone/date and consequence if missed, or UNKNOWN. No seller countdown. |
+| Decision | Known criteria, stakeholders, alternatives and steps; CTA, click, product approval or inferred interest are not buying authority. |
+
+An unknown is valid; never fabricate a quote, decision, feeling, intent or deadline. Conflicting unsupported claims stay HOLD for those assertions; unrelated truthful work can continue. For public copy select only relevant supported facts and one clear action under existing Smart Brevity, brand distinctiveness and evidence rules. Operational labels, minor edits, legal/status controls, and consumer journeys do not require the five fields. No automated scoring, communication, CRM changes or outreach. This workbook is a private handoff inventory, not a proof that a customer exists or grant of release authority.
+
 ## Section review rows
 
 | Route / section / baseline ref | Audience question and current text/context | Product-specific object, action/decision, source and evidence status | Review-only masked comparison and specific collision / reason no collision | Copy candidate OR KEEP + reason | Visual candidate OR KEEP + reason | Preservation and ownership/rights/claims boundary | Disposition and proof needed |
