@@ -9,4 +9,4 @@ A private, model-neutral operating manual for portfolio research and editorial w
 - [Portfolio handoff](portfolio/HANDOFF.md): current canonical work and next gates.
 - [References](REFERENCES.md): design and engineering source repositories; use those skills rather than duplicating them.
 
-Copy the relevant [source ledger](templates/source-ledger.md), [weekly review](templates/weekly-board.md) or [handoff](templates/handoff.md) into the existing project record, not a new queue. Run `python3 scripts/check.py` to check this repository's structure and local links. This is a process check, not certification that a model followed it.
+Copy the relevant [source ledger](templates/source-ledger.md), [mandatory long-form exhibit ledger](templates/exhibit-ledger.md), [weekly review](templates/weekly-board.md) or [handoff](templates/handoff.md) into the existing project record, not a new queue. Run `python3 scripts/check.py` to check this repository's structure and local links. This is a process check, not certification that a model followed it.
