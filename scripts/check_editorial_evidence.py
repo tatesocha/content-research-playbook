@@ -189,6 +189,8 @@ def validate_publication_depth(plan, manifest, expected, outputs, required, desk
             covers=[section for section in sections.values() if section.get("role")=="COVER"]
             require(len(page_ids)>=2 and len(covers)==1 and covers[0].get("pages")==page_ids[:1],
                     key+": exactly one cover on physical page 1 required")
+            require(all(page_ids[0] not in section.get("pages",[]) for section in sections.values() if section is not covers[0]),
+                    key+": cover requires its own physical page")
             require(len(overview_rows)==1 and overview_rows[0].get("pages")==page_ids[1:2],
                     key+": exactly one executive overview on physical page 2 required")
             require(all(page_ids[1] not in section.get("pages",[]) for section in sections.values() if section is not overview_rows[0]),

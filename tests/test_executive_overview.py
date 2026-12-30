@@ -76,6 +76,22 @@ class ExecutiveOverview(unittest.TestCase):
             p["sections"][1]["pages"]=["PAGE3"];r["sections"][1]["pages"]=["PAGE3"]
             p["sections"][2]["pages"]=["PAGE1"];r["sections"][2]["pages"]=["PAGE1"]
         self.hold(self.cli(not_first_cover))
+    def test_cover_has_its_own_physical_page(self):
+        variants=(("BODY","SUBSTANTIVE"),("OVERVIEW","EXECUTIVE_OVERVIEW"),
+                  *((("APPENDIX",role) for role in ("APPENDIX","CHECKLIST","EXHIBIT","REFERENCE"))))
+        for sid,role in variants:
+            for first in (False, True):
+                for flag in (False, True):
+                    def overlap(m):
+                        for side in (False, True):
+                            section=next(s for s in pdf(m,side)["sections"] if s["id"]==sid)
+                            if not side: section["role"]=role
+                            pages=section["pages"]
+                            section["pages"]=["PAGE1"]+pages if first else pages+["PAGE1"]
+                    with self.subTest(section=sid,role=role,first=first,flag=flag):
+                        result=self.cli(overlap,flag=flag)
+                        self.hold(result)
+                        self.assertIn("cover requires its own physical page",result[1]["error"])
     def test_evidence_and_review(self):
         for key,value in [("decision",""),("evidence_boundary",""),("next_action",""),("figure_ids",[]),("figure_ids",["BAD"]),("figure_ids",["F1","F1"]),("visual_exception",None)]:
             with self.subTest(key=key,value=value):self.hold(self.cli(lambda m:pdf(m)["sections"][-1]["overview"].update({key:value})))
