@@ -143,14 +143,19 @@ def editorial_warnings(blocks, glossary):
 
 DEPTH_ROLES = {"SUBSTANTIVE", "COVER", "CHECKLIST", "EXHIBIT", "APPENDIX", "REFERENCE"}
 DEPTH_VALUE = {"WORKED_EXAMPLE", "DECISION", "EVIDENCE", "ACTION"}
-def validate_publication_depth(plan, manifest, expected, outputs, required):
+DESK_RESEARCH_PROFILE = "OPERATING_DESK_RESEARCH_PDF"
+def validate_publication_depth(plan, manifest, expected, outputs, required, desk_required=False):
     declared = "publication_depth" in plan or "publication_depth" in manifest
-    if not (required or declared):
+    if not (required or declared or desk_required):
         return
     require("publication_depth" in plan and "publication_depth" in manifest,
             "publication depth: frozen plan and actual observations required")
     depth, actual = plan["publication_depth"], manifest["publication_depth"]
-    fields(depth, "author baseline outputs", "publication depth")
+    fields(depth, "author baseline outputs" + (" profile" if "profile" in depth else ""), "publication depth")
+    profile=depth.get("profile")
+    if "profile" in depth:
+        choice(profile,{DESK_RESEARCH_PROFILE},"publication depth profile")
+    require(not desk_required or profile==DESK_RESEARCH_PROFILE,"Operating Desk research PDF: frozen profile required")
     fields(actual, "reviewer outputs", "publication depth observations")
     author=string(depth["author"], "depth author")
     reviewer=string(actual["reviewer"], "depth independent reviewer")
@@ -164,7 +169,13 @@ def validate_publication_depth(plan, manifest, expected, outputs, required):
     observed=indexed(actual["outputs"], "depth observed outputs")
     full={key for key,row in expected.items() if row["mode"]=="FULL" and row["format"] in {"ARTICLE","PDF","DECK"}}
     require(full and set(planned)==set(observed)==full, "publication depth: cover all planned FULL publications")
+    require(profile!=DESK_RESEARCH_PROFILE or any(expected[key]["format"]=="PDF" for key in full),
+            "Operating Desk research PDF: at least one FULL PDF required")
+    if profile==DESK_RESEARCH_PROFILE:
+        canonical_claims=indexed(manifest["claims"],"case canonical claims")
+        canonical_sources=indexed(manifest["sources"],"case canonical sources")
     for key,row in planned.items():
+        desk_pdf=profile==DESK_RESEARCH_PROFILE and expected[key]["format"]=="PDF"
         fields(row, "id publication_size pages sections", key + " depth plan")
         string(row["publication_size"], key + " exact publication size")
         pages=row["pages"]
@@ -173,18 +184,58 @@ def validate_publication_depth(plan, manifest, expected, outputs, required):
         require(len(set(page_ids))==len(page_ids), key + ": duplicate planned page")
         sections=indexed(row["sections"], key+" planned sections")
         require(sections and any(x.get("role")=="SUBSTANTIVE" for x in sections.values()), key + ": substantive section missing")
+        if desk_pdf:
+            overview_rows=[section for section in sections.values() if section.get("role")=="EXECUTIVE_OVERVIEW"]
+            covers=[section for section in sections.values() if section.get("role")=="COVER"]
+            require(len(page_ids)>=2 and len(covers)==1 and covers[0].get("pages")==page_ids[:1],
+                    key+": exactly one cover on physical page 1 required")
+            require(all(page_ids[0] not in section.get("pages",[]) for section in sections.values() if section is not covers[0]),
+                    key+": cover requires its own physical page")
+            require(len(overview_rows)==1 and overview_rows[0].get("pages")==page_ids[1:2],
+                    key+": exactly one executive overview on physical page 2 required")
+            require(all(page_ids[1] not in section.get("pages",[]) for section in sections.values() if section is not overview_rows[0]),
+                    key+": executive overview requires its own physical page")
         used_blocks=[]; used_pages=set(); takeaways=[]
         actual_blocks=indexed(outputs[key]["editorial_blocks"],key+" depth rendered blocks")
         for sid, section in sections.items():
-            fields(section, "id role objective takeaway value_kind pages block_ids exception_reason", sid + " depth section")
-            role=choice(section["role"],DEPTH_ROLES,sid+" role")
+            overview=desk_pdf and section.get("role")=="EXECUTIVE_OVERVIEW"
+            fields(section, "id role objective takeaway value_kind pages block_ids exception_reason"+(" overview" if overview else ""), sid + " depth section")
+            role=choice(section["role"], DEPTH_ROLES|({"EXECUTIVE_OVERVIEW"} if desk_pdf else set()),sid+" role")
             string(section["objective"],sid+" reader objective")
             string(section["takeaway"],sid+" expected reader takeaway")
             used_pages|=ids(section["pages"],page_ids,sid+" page coverage",True)
-            block_ids=ids(section["block_ids"],expected[key]["editorial_block_ids"],sid+" block coverage",role=="SUBSTANTIVE")
+            block_ids=ids(section["block_ids"],expected[key]["editorial_block_ids"],sid+" block coverage",role in {"SUBSTANTIVE","EXECUTIVE_OVERVIEW"})
             used_blocks.extend(section["block_ids"])
-            if role=="SUBSTANTIVE":
+            if role in {"SUBSTANTIVE","EXECUTIVE_OVERVIEW"}:
                 choice(section["value_kind"],DEPTH_VALUE,sid+" substantive contribution")
+                if overview:
+                    require(section["value_kind"]=="DECISION",sid+": overview must support a decision")
+                    details=section["overview"]
+                    fields(details,"decision figure_ids visual_exception evidence_boundary next_action business_case",sid+" overview plan")
+                    for field in ("decision","evidence_boundary","next_action"):
+                        string(details[field],sid+" "+field)
+                    refs=ids(details["figure_ids"],expected[key]["figure_ids"],sid+" overview figures",True)
+                    require(len(refs)<=3,sid+": at most three overview figures")
+                    if len(refs)<2: string(details["visual_exception"],sid+" reason fewer than two supported figures")
+                    else: require(details["visual_exception"] is None,sid+": unexpected overview visual exception")
+                    case=details["business_case"]
+                    fields(case,"kind audience subject role pain decision_action claim_ids source_ids",sid+" business case")
+                    kind=choice(case["kind"],{"ACTUAL","ILLUSTRATIVE"},sid+" business case evidence class")
+                    choice(case["audience"],{"OPERATOR","PRIVATE_EQUITY","INVESTOR"},sid+" audience")
+                    for field in ("subject","role","pain","decision_action"):
+                        string(case[field],sid+" case "+field)
+                    case_claims=ids(case["claim_ids"],expected[key]["claim_ids"],sid+" case claim IDs",True)
+                    case_sources=ids(case["source_ids"],canonical_sources,sid+" case source receipts",True)
+                    categories={"OBSERVED","REPORTED"} if kind=="ACTUAL" else {"SYNTHETIC","CONCEPTUAL","FORECAST"}
+                    linked_sources=set()
+                    for cid in case_claims:
+                        claim=canonical_claims[cid]
+                        require(claim["category"] in categories,sid+": case evidence class conflicts with claim")
+                        source_ids=set(claim["source_ids"])
+                        if kind=="ACTUAL":
+                            require(bool(source_ids),sid+": actual case claim lacks exact source")
+                        linked_sources|=source_ids
+                    require(case_sources==linked_sources,sid+": case sources must match exact linked claim sources")
                 require(any(actual_blocks[bid]["kind"] in {"BODY","CAPTION"} for bid in block_ids),sid+": substantive section cannot be heading/footer only")
                 require(section["exception_reason"] is None,sid+": substantive section cannot claim sparse exception")
                 takeaways.append(" ".join(section["takeaway"].casefold().split()))
@@ -213,18 +264,32 @@ def validate_publication_depth(plan, manifest, expected, outputs, required):
         seen=indexed(result["sections"],key+" observed sections")
         require(set(seen)==set(sections),key+": exact section observations required")
         for sid, section in seen.items():
-            fields(section,"id pages block_ids observation evidence_ref takeaway_supported contribution_substantive non_repetitive sparse_exception_resolved",sid+" actual depth")
             target=sections[sid]
+            overview=target["role"]=="EXECUTIVE_OVERVIEW"
+            fields(section,"id pages block_ids observation evidence_ref takeaway_supported contribution_substantive non_repetitive sparse_exception_resolved"+(" overview" if overview else ""),sid+" actual depth")
             require(section["pages"]==target["pages"] and section["block_ids"]==target["block_ids"],sid+": actual section coverage differs")
             string(section["observation"],sid+" actual reader takeaway and content observed")
             string(section["evidence_ref"],sid+" actual content/section capture")
             require(section["takeaway_supported"] is True and section["non_repetitive"] is True,sid+": missing takeaway or repetitive filler")
-            if target["role"]=="SUBSTANTIVE":
+            if overview:
+                details=section["overview"]
+                fields(details,"figure_ids decision_visible boundary_visible next_action_visible readable_accessible brand_visual_review business_case",sid+" actual executive overview")
+                require(details["figure_ids"]==target["overview"]["figure_ids"],sid+": actual overview figures differ from plan")
+                require(all(details[field] is True for field in ("decision_visible","boundary_visible","next_action_visible","readable_accessible","brand_visual_review")),
+                        sid+": executive overview actual review incomplete")
+                case=details["business_case"]
+                fields(case,"kind claim_ids source_ids case_label_visible role_pain_action_visible source_and_evidence_boundary_checked",sid+" actual business case")
+                planned_case=target["overview"]["business_case"]
+                require(all(case[field]==planned_case[field] for field in ("kind","claim_ids","source_ids")),
+                        sid+": actual business case evidence differs from plan")
+                require(all(case[field] is True for field in ("case_label_visible","role_pain_action_visible","source_and_evidence_boundary_checked")),
+                        sid+": actual business case review incomplete")
+            if target["role"] in {"SUBSTANTIVE","EXECUTIVE_OVERVIEW"}:
                 require(section["contribution_substantive"] is True and section["sparse_exception_resolved"] is None,sid+": no substantive worked example, decision, evidence or action")
             else:
                 require(section["sparse_exception_resolved"] is True and section["contribution_substantive"] is None,sid+": unexplained sparse exception")
 
-def validate(manifest, expected_plan_sha256, publication_depth=False):
+def validate(manifest, expected_plan_sha256, publication_depth=False, desk_research_pdf=False):
     fields(manifest, "schema plan sources metrics claims figures outputs glossary" + (" publication_depth" if "publication_depth" in manifest else ""), "manifest")
     require(manifest["schema"] == SCHEMA, "unknown schema")
     plan = manifest["plan"]
@@ -427,7 +492,7 @@ def validate(manifest, expected_plan_sha256, publication_depth=False):
                 holds.append((key, w))
             else:
                 string(reasons[w], "reviewed warning reason")
-    validate_publication_depth(plan, manifest, expected, outputs, publication_depth)
+    validate_publication_depth(plan, manifest, expected, outputs, publication_depth, desk_research_pdf)
     return sorted(set(holds))
 
 def main(argv=None):
@@ -435,11 +500,12 @@ def main(argv=None):
     parser.add_argument("manifest")
     parser.add_argument("--expected-plan-sha256", required=True)
     parser.add_argument("--publication-depth", action="store_true", help="Require full publication depth and pacing observation.")
+    parser.add_argument("--operating-desk-research-pdf", action="store_true", help="Require the branded executive overview profile for every FULL PDF in this research release.")
     args = parser.parse_args(argv)
     try:
         with Path(args.manifest).open("rb") as f:
             manifest = read(f.read(MAX_BYTES + 1))
-        holds = validate(manifest, args.expected_plan_sha256, args.publication_depth)
+        holds = validate(manifest, args.expected_plan_sha256, args.publication_depth, args.operating_desk_research_pdf)
     except (ValueError, TypeError, KeyError, ArithmeticError, OSError, RecursionError) as exc:
         print(json.dumps({"status": "HOLD", "error": str(exc)}))
         return 2
