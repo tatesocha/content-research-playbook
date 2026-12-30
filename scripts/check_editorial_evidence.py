@@ -171,6 +171,9 @@ def validate_publication_depth(plan, manifest, expected, outputs, required, desk
     require(full and set(planned)==set(observed)==full, "publication depth: cover all planned FULL publications")
     require(profile!=DESK_RESEARCH_PROFILE or any(expected[key]["format"]=="PDF" for key in full),
             "Operating Desk research PDF: at least one FULL PDF required")
+    if profile==DESK_RESEARCH_PROFILE:
+        canonical_claims=indexed(manifest["claims"],"case canonical claims")
+        canonical_sources=indexed(manifest["sources"],"case canonical sources")
     for key,row in planned.items():
         desk_pdf=profile==DESK_RESEARCH_PROFILE and expected[key]["format"]=="PDF"
         fields(row, "id publication_size pages sections", key + " depth plan")
@@ -206,13 +209,31 @@ def validate_publication_depth(plan, manifest, expected, outputs, required, desk
                 if overview:
                     require(section["value_kind"]=="DECISION",sid+": overview must support a decision")
                     details=section["overview"]
-                    fields(details,"decision figure_ids visual_exception evidence_boundary next_action",sid+" overview plan")
+                    fields(details,"decision figure_ids visual_exception evidence_boundary next_action business_case",sid+" overview plan")
                     for field in ("decision","evidence_boundary","next_action"):
                         string(details[field],sid+" "+field)
                     refs=ids(details["figure_ids"],expected[key]["figure_ids"],sid+" overview figures",True)
                     require(len(refs)<=3,sid+": at most three overview figures")
                     if len(refs)<2: string(details["visual_exception"],sid+" reason fewer than two supported figures")
                     else: require(details["visual_exception"] is None,sid+": unexpected overview visual exception")
+                    case=details["business_case"]
+                    fields(case,"kind audience subject role pain decision_action claim_ids source_ids",sid+" business case")
+                    kind=choice(case["kind"],{"ACTUAL","ILLUSTRATIVE"},sid+" business case evidence class")
+                    choice(case["audience"],{"OPERATOR","PRIVATE_EQUITY","INVESTOR"},sid+" audience")
+                    for field in ("subject","role","pain","decision_action"):
+                        string(case[field],sid+" case "+field)
+                    case_claims=ids(case["claim_ids"],expected[key]["claim_ids"],sid+" case claim IDs",True)
+                    case_sources=ids(case["source_ids"],canonical_sources,sid+" case source receipts",True)
+                    categories={"OBSERVED","REPORTED"} if kind=="ACTUAL" else {"SYNTHETIC","CONCEPTUAL","FORECAST"}
+                    linked_sources=set()
+                    for cid in case_claims:
+                        claim=canonical_claims[cid]
+                        require(claim["category"] in categories,sid+": case evidence class conflicts with claim")
+                        source_ids=set(claim["source_ids"])
+                        if kind=="ACTUAL":
+                            require(bool(source_ids),sid+": actual case claim lacks exact source")
+                        linked_sources|=source_ids
+                    require(case_sources==linked_sources,sid+": case sources must match exact linked claim sources")
                 require(any(actual_blocks[bid]["kind"] in {"BODY","CAPTION"} for bid in block_ids),sid+": substantive section cannot be heading/footer only")
                 require(section["exception_reason"] is None,sid+": substantive section cannot claim sparse exception")
                 takeaways.append(" ".join(section["takeaway"].casefold().split()))
@@ -250,10 +271,17 @@ def validate_publication_depth(plan, manifest, expected, outputs, required, desk
             require(section["takeaway_supported"] is True and section["non_repetitive"] is True,sid+": missing takeaway or repetitive filler")
             if overview:
                 details=section["overview"]
-                fields(details,"figure_ids decision_visible boundary_visible next_action_visible readable_accessible brand_visual_review",sid+" actual executive overview")
+                fields(details,"figure_ids decision_visible boundary_visible next_action_visible readable_accessible brand_visual_review business_case",sid+" actual executive overview")
                 require(details["figure_ids"]==target["overview"]["figure_ids"],sid+": actual overview figures differ from plan")
                 require(all(details[field] is True for field in ("decision_visible","boundary_visible","next_action_visible","readable_accessible","brand_visual_review")),
                         sid+": executive overview actual review incomplete")
+                case=details["business_case"]
+                fields(case,"kind claim_ids source_ids case_label_visible role_pain_action_visible source_and_evidence_boundary_checked",sid+" actual business case")
+                planned_case=target["overview"]["business_case"]
+                require(all(case[field]==planned_case[field] for field in ("kind","claim_ids","source_ids")),
+                        sid+": actual business case evidence differs from plan")
+                require(all(case[field] is True for field in ("case_label_visible","role_pain_action_visible","source_and_evidence_boundary_checked")),
+                        sid+": actual business case review incomplete")
             if target["role"] in {"SUBSTANTIVE","EXECUTIVE_OVERVIEW"}:
                 require(section["contribution_substantive"] is True and section["sparse_exception_resolved"] is None,sid+": no substantive worked example, decision, evidence or action")
             else:

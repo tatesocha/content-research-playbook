@@ -34,10 +34,10 @@ def profile(m):
     webp=next(x for x in m["plan"]["publication_depth"]["outputs"] if x["id"]=="WEB")
     webr=next(x for x in m["publication_depth"]["outputs"] if x["id"]=="WEB")
     webp["sections"][0]["block_ids"].append("EXEC");webr["sections"][0]["block_ids"].append("EXEC")
-    overview=dict(decision="Choose a bounded comparison",figure_ids=["F1"],visual_exception="Only one licensed illustrative exhibit is supported",evidence_boundary="Illustrative only; not an observed result",next_action="Verify independent source before action")
+    overview=dict(decision="Choose a bounded comparison",figure_ids=["F1"],visual_exception="Only one licensed illustrative exhibit is supported",evidence_boundary="Illustrative only; not an observed result",next_action="Verify independent source before action",business_case=dict(kind="ILLUSTRATIVE",audience="OPERATOR",subject="Illustrative repair company",role="Branch manager",pain="Unmatched completion and invoice records",decision_action="Compare the same eligible jobs",claim_ids=["C1"],source_ids=["S1"]))
     p["sections"].append(dict(id="OVERVIEW",role="EXECUTIVE_OVERVIEW",objective="Orient the executive decision",takeaway="Compare safely",value_kind="DECISION",pages=["PAGE2"],block_ids=["EXEC"],exception_reason=None,overview=overview))
     r["sections"].append(dict(id="OVERVIEW",pages=["PAGE2"],block_ids=["EXEC"],observation="Fictional page review",evidence_ref="fictional capture",takeaway_supported=True,contribution_substantive=True,non_repetitive=True,sparse_exception_resolved=None,
-        overview=dict(figure_ids=["F1"],decision_visible=True,boundary_visible=True,next_action_visible=True,readable_accessible=True,brand_visual_review=True)))
+        overview=dict(figure_ids=["F1"],decision_visible=True,boundary_visible=True,next_action_visible=True,readable_accessible=True,brand_visual_review=True,business_case=dict(kind="ILLUSTRATIVE",claim_ids=["C1"],source_ids=["S1"],case_label_visible=True,role_pain_action_visible=True,source_and_evidence_boundary_checked=True))))
 
 class ExecutiveOverview(unittest.TestCase):
     def cli(self,mutate=lambda m:None,*,enabled=True,flag=True):
@@ -130,3 +130,49 @@ class ExecutiveOverview(unittest.TestCase):
             self.assertEqual(run.returncode,2,run.stdout+run.stderr);self.assertEqual(json.loads(run.stdout)["status"],"HOLD")
             cmd[cmd.index(pin)]=check.canonical_hash(m["plan"]);run=subprocess.run(cmd,capture_output=True,text=True,check=False)
             self.assertEqual(run.returncode,2,run.stdout+run.stderr);self.assertIn("frozen profile required",json.loads(run.stdout)["error"])
+
+    def test_absent_case_previously_passed(self):
+        def missing_both(m):
+            for side in (False,True):pdf(m,side)["sections"][-1]["overview"].pop("business_case")
+        # Exact prior profile receipt previously passed with no case at all.
+        self.hold(self.cli(missing_both,flag=False))
+
+    def test_business_case_required_and_illustrative(self):
+        self.assertEqual(self.cli()[0],0)
+        for side in (False,True):
+            self.hold(self.cli(lambda m:pdf(m,side)["sections"][-1]["overview"].pop("business_case")))
+        for key,value in (("kind","UNKNOWN"),("audience","GENERAL"),("subject",""),("role",""),("pain",""),("decision_action",""),("claim_ids",[]),("claim_ids",["C4"]),("claim_ids",["C1","C1"]),("claim_ids",["MISSING"]),("source_ids",[]),("source_ids",["MISSING"]),("source_ids",["S1","S1"])):
+            with self.subTest(key=key,value=value):
+                self.hold(self.cli(lambda m:pdf(m)["sections"][-1]["overview"]["business_case"].update({key:value})))
+        for key,value in (("kind","ACTUAL"),("claim_ids",["C2"]),("source_ids",[]),("case_label_visible",False),("role_pain_action_visible",False),("source_and_evidence_boundary_checked",False)):
+            with self.subTest(key=key): self.hold(self.cli(lambda m:pdf(m,True)["sections"][-1]["overview"]["business_case"].update({key:value})))
+
+    def test_actual_case_requires_exact_observed_or_reported_claim(self):
+        def reclassify(m,kind="REPORTED"):
+            claim=next(c for c in m["claims"] if c["id"]=="C1")
+            claim.update(category=kind,text="Fictional reported operational case",qualification="Fictional fixture; no real-world assertion")
+            metric=next(x for x in m["metrics"] if x["id"]=="M_COST")
+            metric["status"]=kind
+            for o in m["outputs"]:
+                for c in o["claims"]:
+                    if c["id"]=="C1":
+                        # Existing output parity binds exact canonical claim fields.
+                        for field in ("category","text","qualification"):
+                            if field in c:c[field]=claim[field]
+            m["plan"]["canonical_sha256"]=check.canonical_hash({k:m[k] for k in ("sources","metrics","claims","figures","glossary")})
+        def actual(m,kind="REPORTED"):
+            reclassify(m,kind)
+            pdf(m)["sections"][-1]["overview"]["business_case"].update(kind="ACTUAL",subject="Fictional named source fixture")
+            pdf(m,True)["sections"][-1]["overview"]["business_case"]["kind"]="ACTUAL"
+        for kind in ("OBSERVED","REPORTED"):
+            with self.subTest(kind=kind): self.assertEqual(self.cli(lambda m:actual(m,kind))[0],0,self.cli(lambda m:actual(m,kind)))
+        for kind in ("SYNTHETIC","FORECAST","INFERRED"):
+            with self.subTest(kind=kind): self.hold(self.cli(lambda m:actual(m,kind)))
+        self.hold(self.cli(reclassify))
+        def unrelated_source(m):
+            actual(m)
+            source=copy.deepcopy(m["sources"][0]);source["id"]="S2";source["url"]="https://example.org/unrelated";m["sources"].append(source)
+            m["plan"]["canonical_sha256"]=check.canonical_hash({k:m[k] for k in ("sources","metrics","claims","figures","glossary")})
+            pdf(m)["sections"][-1]["overview"]["business_case"]["source_ids"]=["S2"]
+            pdf(m,True)["sections"][-1]["overview"]["business_case"]["source_ids"]=["S2"]
+        self.hold(self.cli(unrelated_source))
