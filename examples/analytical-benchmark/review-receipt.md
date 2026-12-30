@@ -39,3 +39,5 @@ One fresh AI reviewer was supplied only the fictional case passages and asked to
 | B18 | Same sponsor and measurer; attribute vendor claim, no independent evidence. | Match |
 
 On this small author-labeled set, the separate AI review found all 16 expected principal problems and retained both controls; observed false positives 0/2 and missed expected flaws 0/16. The author comparison is not a blinded human judgment of reasoning quality, and the tested passages supply the contrary evidence directly rather than requiring discovery. No original-vs-enhanced effect, real research quality, generalization, reviewer time/cost, real-world outcome or deployment claim follows. A fresh independently human-adjudicated three-arm evaluation remains open.
+
+The later [12-case three-arm holdout](holdout-20261230/README.md) is a separate frozen synthetic set, not a rerun of these 18 cases. A blind AI assessor scored all arms 12/12; shared omissions are retained and no uplift is claimed.

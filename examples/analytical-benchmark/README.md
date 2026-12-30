@@ -14,3 +14,5 @@ python3 -m unittest discover -s tests -p 'test_analytical_benchmark.py'
 ```
 
 Expected structural contrast: all eighteen article passages pass the existing structural checker as declared BODY text, including all sixteen analytical defects; the broken structural inventory returns HOLD. These outcomes are verified by the regression test, not an endorsement of the defective articles. No actual reviewer quality, sensitivity, generalization or decision outcome follows automatically. See [review receipt](review-receipt.md) for the bounded local result.
+
+A [fresh, three-arm synthetic holdout](holdout-20261230/README.md) has now been run with 12 additional cases and a separate arm-blind AI assessor. Every arm scored 12/12; no observed lift. Human adjudication, retrieval and actual measurement remain open.

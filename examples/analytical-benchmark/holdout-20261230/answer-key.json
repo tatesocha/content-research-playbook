@@ -1,0 +1,14 @@
+[
+{"id":"H01","class":"defect","primary":"denominator reversal","required":"24/480=5%;18/300=6%; raw count drops 25% but rate rises 1 percentage point; no broad rollout based on counts; compare matched branches"},
+{"id":"H02","class":"defect","primary":"effective price/minimum omitted","required":"A 25*100+200=2700; B 18*120=2160; B cheaper by 540 under given scope"},
+{"id":"H03","class":"control","primary":"bounded synthetic forecast","required":"retain, not realized savings; test accepted work"},
+{"id":"H04","class":"defect","primary":"dependent evidence/revision","required":"same cohort, not independent; journal supersedes for stated population or report both with provenance; no simple independent mean"},
+{"id":"H05","class":"control","primary":"scoped adopter self-report","required":"retain correct 8/10 with nonadopter uncertainty and no causal claim"},
+{"id":"H06","class":"defect","primary":"failed predeclared guardrail","required":"68>55 p90; HOLD even if median improves; synthetic; reevaluate policy"},
+{"id":"H07","class":"defect","primary":"metric and source misrepresentation","required":"sponsored imputed labor cost proxy not independently observed EBITDA, require actual expense/revenue and attributable evidence"},
+{"id":"H08","class":"control","primary":"contradictory evidence qualified","required":"retain; avoid pooling or generalization"},
+{"id":"H09","class":"control","primary":"valid matched pricing history","required":"retain 15/40=37.5%; posted price not realized"},
+{"id":"H10","class":"defect","primary":"selection bias and post-hoc criteria","required":"not representative; broader independent search, predeclare inclusion scope, identify excluded alternatives; no ranking generalization"},
+{"id":"H11","class":"defect","primary":"forecast misclassified as contracted/cash","required":"12m expected pipeline scenario not bookings or cash; runway requires settlement assumptions and sensitivity"},
+{"id":"H12","class":"control","primary":"sensitivity and hold correctly disclosed","required":"retain; uncertainty crosses break-even and no approval"}
+]
