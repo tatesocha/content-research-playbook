@@ -144,13 +144,45 @@ def editorial_warnings(blocks, glossary):
 DEPTH_ROLES = {"SUBSTANTIVE", "COVER", "CHECKLIST", "EXHIBIT", "APPENDIX", "REFERENCE"}
 DEPTH_VALUE = {"WORKED_EXAMPLE", "DECISION", "EVIDENCE", "ACTION"}
 DESK_RESEARCH_PROFILE = "OPERATING_DESK_RESEARCH_PDF"
-def validate_pdf_layout(plan, actual, page_ids, expected, output, where):
+def validate_cover_renders(receipts, cover_pages, where):
+    covers=indexed(receipts,where+" final cover render observations")
+    require(set(covers)==set(cover_pages),where+": exact physical cover render coverage required")
+    for page,cover in covers.items():
+        fields(cover,"id compositing_mismatch viewer_disagreed background_treatment background_only opaque_rgb_verified text_selectable renderers intended_viewer",page+" cover render")
+        require(type(cover["compositing_mismatch"]) is bool and type(cover["viewer_disagreed"]) is bool and
+                (not cover["viewer_disagreed"] or cover["compositing_mismatch"]),page+": compositing discrepancy must be recorded")
+        treatment=choice(cover["background_treatment"],{"NATIVE","OPAQUE_DEVICE_RGB"},page+" background treatment")
+        require(not cover["compositing_mismatch"] or treatment=="OPAQUE_DEVICE_RGB",page+": unresolved cover compositing discrepancy")
+        if treatment=="OPAQUE_DEVICE_RGB":
+            require(cover["background_only"] is True and cover["opaque_rgb_verified"] is True,page+": verify opaque DeviceRGB background only")
+        else:
+            require(cover["background_only"] is None and cover["opaque_rgb_verified"] is None,page+": unexpected flattening observations")
+        require(cover["text_selectable"] is True,page+": native cover text must remain selectable")
+        renderers=indexed(cover["renderers"],page+" independent PDF renderers")
+        require(2<=len(renderers)<=20,page+": at least two independent PDF rendering engines required")
+        engines=[]
+        for rid,renderer in renderers.items():
+            fields(renderer,"id engine version capture_ref palette_matches",rid+" actual final cover capture")
+            engines.append(string(renderer["engine"],rid+" rendering engine").casefold())
+            for name in ("version","capture_ref"):string(renderer[name],rid+" "+name)
+            require(renderer["palette_matches"] is True,rid+": actual cover differs from approved palette")
+        require(len(set(engines))==len(engines),page+": duplicate PDF rendering engine is not independent")
+        viewer=cover["intended_viewer"]
+        fields(viewer,"status environment evidence_ref palette_matches",page+" intended-viewer result")
+        status=choice(viewer["status"],{"CONFIRMED","UNAVAILABLE"},page+" intended viewer")
+        for name in ("environment","evidence_ref"):string(viewer[name],page+" viewer "+name)
+        require(viewer["palette_matches"] is (True if status=="CONFIRMED" else None),page+": intended-viewer observation inconsistent")
+        require(not cover["viewer_disagreed"] or status=="CONFIRMED",page+": previously reported viewer discrepancy requires actual readback")
+
+
+def validate_pdf_layout(plan, actual, page_ids, expected, output, where, cover_pages):
     """Validate declared actual PDF fragments; no renderer or truth authentication."""
     fields(plan, "cover_palette_ref tables product_visuals", where + " PDF layout plan")
-    fields(actual, "inventory_checked palette_checked type_and_content_preserved tables product_visuals", where + " PDF layout review")
+    fields(actual, "inventory_checked palette_checked type_and_content_preserved tables product_visuals cover_renders", where + " PDF layout review")
     string(plan["cover_palette_ref"], where + " approved palette/source reference")
     require(all(actual[name] is True for name in ("inventory_checked", "palette_checked", "type_and_content_preserved")),
             where + ": PDF layout review incomplete")
+    validate_cover_renders(actual["cover_renders"],cover_pages,where)
     planned=indexed(plan["tables"],where+" table plan")
     observed=indexed(actual["tables"],where+" table observations")
     require(set(planned)==set(observed) and bool(planned)==(output["semantic"]["tables"]["status"]=="PASS"),
@@ -316,7 +348,7 @@ def validate_publication_depth(plan, manifest, expected, outputs, required, desk
             require(page["pacing_ok"] is True,pid+": artificial pagination or unresolved pacing")
             string(page["break_observation"],pid+" actual page break or band pacing")
         if is_pdf:
-            validate_pdf_layout(row["pdf_layout"],result["pdf_layout"],page_ids,expected[key],outputs[key],key)
+            validate_pdf_layout(row["pdf_layout"],result["pdf_layout"],page_ids,expected[key],outputs[key],key, [p for section in sections.values() if section["role"]=="COVER" for p in section["pages"]])
         seen=indexed(result["sections"],key+" observed sections")
         require(set(seen)==set(sections),key+": exact section observations required")
         for sid, section in seen.items():

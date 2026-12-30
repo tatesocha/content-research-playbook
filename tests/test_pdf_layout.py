@@ -64,6 +64,41 @@ class PDFLayout(unittest.TestCase):
                 elif attack=="no_continuation":f[1]["continuation_visible"]=False
                 else:f[0]["readable"]=False
             with self.subTest(attack=attack):self.hold(mutate)
+    def test_cover_render_receipt_required(self):
+        def omitted(m):
+            pdf(m,True)["pdf_layout"].pop("cover_renders",None)
+        self.hold(omitted)
+    def test_cover_cross_renderer_and_target_viewer(self):
+        def cover(m):
+            return pdf(m,True)["pdf_layout"]["cover_renders"][0]
+        self.pass_() # Explicitly unavailable intended viewer, no reported viewer mismatch.
+        for attack in ("one_engine","duplicate_engine","pink_cast","unknown_engine_version","unknown_capture","raster_text","bad_cover_page"):
+            def mutate(m):
+                c=cover(m)
+                if attack=="one_engine":c["renderers"].pop()
+                elif attack=="duplicate_engine":c["renderers"][1]["engine"]=c["renderers"][0]["engine"].upper()
+                elif attack=="pink_cast":c["renderers"][1]["palette_matches"]=False
+                elif attack=="unknown_engine_version":c["renderers"][1]["version"]=""
+                elif attack=="unknown_capture":c["renderers"][1]["capture_ref"]=""
+                elif attack=="raster_text":c["text_selectable"]=False
+                else:c["id"]="PAGE2"
+            with self.subTest(attack=attack):self.hold(mutate)
+        def corrected(m):
+            c=cover(m)
+            c.update(compositing_mismatch=True,viewer_disagreed=True,background_treatment="OPAQUE_DEVICE_RGB",
+                     background_only=True,opaque_rgb_verified=True)
+            c["intended_viewer"].update(status="CONFIRMED",palette_matches=True,evidence_ref="fictional readback of exact final candidate")
+        self.pass_(corrected)
+        for attack in ("still_native","flattened_whole_cover","unproved_opaque_rgb","unavailable_reported_viewer","viewer_still_pink","viewer_disagreement_not_recorded"):
+            def mutate(m):
+                corrected(m);c=cover(m)
+                if attack=="still_native":c.update(background_treatment="NATIVE",background_only=None,opaque_rgb_verified=None)
+                elif attack=="flattened_whole_cover":c["background_only"]=False
+                elif attack=="unproved_opaque_rgb":c["opaque_rgb_verified"]=False
+                elif attack=="unavailable_reported_viewer":c["intended_viewer"].update(status="UNAVAILABLE",palette_matches=None)
+                elif attack=="viewer_still_pink":c["intended_viewer"]["palette_matches"]=False
+                else:c["compositing_mismatch"]=False
+            with self.subTest(attack=attack):self.hold(mutate)
     def test_inventory_palette_and_visual_scope(self):
         self.pass_()
         for key in ("inventory_checked","palette_checked","type_and_content_preserved"):

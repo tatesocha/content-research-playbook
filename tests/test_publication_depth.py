@@ -28,7 +28,12 @@ def add(m):
             sections=[dict(id=x["id"],pages=x["pages"][:],block_ids=x["block_ids"][:],observation="fictional rendered detail",evidence_ref="fixture",takeaway_supported=True,non_repetitive=True, contribution_substantive=True if x["role"]=="SUBSTANTIVE" else None,sparse_exception_resolved=None if x["role"]=="SUBSTANTIVE" else True) for x in rows]))
         if output["format"]=="PDF":
             plan["outputs"][-1]["pdf_layout"]=dict(cover_palette_ref="fictional approved palette",tables=[],product_visuals=[])
-            actual["outputs"][-1]["pdf_layout"]=dict(inventory_checked=True,palette_checked=True,type_and_content_preserved=True,tables=[],product_visuals=[])
+            actual["outputs"][-1]["pdf_layout"]=dict(inventory_checked=True,palette_checked=True,type_and_content_preserved=True,tables=[],product_visuals=[],cover_renders=[
+                dict(id="PAGE1",compositing_mismatch=False,viewer_disagreed=False,background_treatment="NATIVE",
+                     background_only=None,opaque_rgb_verified=None,text_selectable=True,
+                     renderers=[dict(id="ENGINE1",engine="fictional engine A",version="1",capture_ref="fictional final cover A",palette_matches=True),
+                                dict(id="ENGINE2",engine="fictional engine B",version="1",capture_ref="fictional final cover B",palette_matches=True)],
+                     intended_viewer=dict(status="UNAVAILABLE",environment="fictional intended viewer",evidence_ref="fixture does not have actual viewer access",palette_matches=None))])
     m["plan"]["publication_depth"]=plan;m["publication_depth"]=actual
 
 class Depth(unittest.TestCase):
