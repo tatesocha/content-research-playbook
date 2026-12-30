@@ -26,6 +26,9 @@ def add(m):
         actual["outputs"].append(dict(id=output["id"],artifact_sha256=output["artifact_sha256"],publication_size="fictional intended page/band size",baseline_disposition="PRESERVED",baseline_observation="fictional comparison",approval_ref=None,
             pages=[dict(id="PAGE1",capture_ref="fixture",word_count=5,pacing_ok=True,break_observation="cover"),dict(id="PAGE2",capture_ref="fixture",word_count=26,pacing_ok=True,break_observation="worked example fits"),dict(id="PAGE3",capture_ref="fixture",word_count=None,pacing_ok=True,break_observation="reference appendix")],
             sections=[dict(id=x["id"],pages=x["pages"][:],block_ids=x["block_ids"][:],observation="fictional rendered detail",evidence_ref="fixture",takeaway_supported=True,non_repetitive=True, contribution_substantive=True if x["role"]=="SUBSTANTIVE" else None,sparse_exception_resolved=None if x["role"]=="SUBSTANTIVE" else True) for x in rows]))
+        if output["format"]=="PDF":
+            plan["outputs"][-1]["pdf_layout"]=dict(cover_palette_ref="fictional approved palette",tables=[],product_visuals=[])
+            actual["outputs"][-1]["pdf_layout"]=dict(inventory_checked=True,palette_checked=True,type_and_content_preserved=True,tables=[],product_visuals=[])
     m["plan"]["publication_depth"]=plan;m["publication_depth"]=actual
 
 class Depth(unittest.TestCase):

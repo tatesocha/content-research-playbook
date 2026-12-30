@@ -144,6 +144,59 @@ def editorial_warnings(blocks, glossary):
 DEPTH_ROLES = {"SUBSTANTIVE", "COVER", "CHECKLIST", "EXHIBIT", "APPENDIX", "REFERENCE"}
 DEPTH_VALUE = {"WORKED_EXAMPLE", "DECISION", "EVIDENCE", "ACTION"}
 DESK_RESEARCH_PROFILE = "OPERATING_DESK_RESEARCH_PDF"
+def validate_pdf_layout(plan, actual, page_ids, expected, output, where):
+    """Validate declared actual PDF fragments; no renderer or truth authentication."""
+    fields(plan, "cover_palette_ref tables product_visuals", where + " PDF layout plan")
+    fields(actual, "inventory_checked palette_checked type_and_content_preserved tables product_visuals", where + " PDF layout review")
+    string(plan["cover_palette_ref"], where + " approved palette/source reference")
+    require(all(actual[name] is True for name in ("inventory_checked", "palette_checked", "type_and_content_preserved")),
+            where + ": PDF layout review incomplete")
+    planned=indexed(plan["tables"],where+" table plan")
+    observed=indexed(actual["tables"],where+" table observations")
+    require(set(planned)==set(observed) and bool(planned)==(output["semantic"]["tables"]["status"]=="PASS"),
+            where+": exact table inventory or no-table semantic evidence required")
+    for tid,table in planned.items():
+        fields(table,"id row_ids fits_one_page fit_evidence_ref continuation_reason",tid+" planned table")
+        string(table["fit_evidence_ref"],tid+" measured fit at approved type, margins and size")
+        rows=table["row_ids"]
+        ids(rows,rows,tid+" planned data rows",True)
+        fitted=table["fits_one_page"]
+        require(type(fitted) is bool,tid+": measured one-page fit required")
+        if fitted: require(table["continuation_reason"] is None,tid+": compact table must not have continuation")
+        else: string(table["continuation_reason"],tid+" deliberate continuation rationale")
+        result=observed[tid]
+        fields(result,"id fragments",tid+" actual table")
+        fragments=result["fragments"]
+        require(type(fragments) is list and 0<len(fragments)<=len(page_ids),tid+": observed fragments required")
+        require(not fitted or len(fragments)==1,tid+": compact table must stay on one page")
+        require(fitted or len(fragments)>1,tid+": oversized table continuation differs from approved measurement")
+        seen=[]; page_numbers=[]
+        for i,fragment in enumerate(fragments):
+            fields(fragment,"page_id row_ids header_visible continuation_visible readable capture_ref",tid+" actual fragment")
+            require(fragment["page_id"] in page_ids,tid+": unknown physical page")
+            page_numbers.append(page_ids.index(fragment["page_id"]))
+            ids(fragment["row_ids"],rows,tid+" actual fragment rows",True)
+            if len(fragments)>1: require(len(fragment["row_ids"])>=2,tid+": orphan header or one data row")
+            require(fragment["header_visible"] is True and fragment["readable"] is True and
+                    fragment["continuation_visible"] is (i>0),tid+": incomplete table header/continuation or readability")
+            string(fragment["capture_ref"],tid+" actual final-page capture")
+            seen.extend(fragment["row_ids"])
+        require(page_numbers==list(range(page_numbers[0],page_numbers[0]+len(page_numbers))),tid+": fragmented pages must be ordered and consecutive")
+        require(seen==rows,tid+": actual table row order/membership differs")
+    figures=indexed(plan["product_visuals"],where+" product visual plan")
+    seen=indexed(actual["product_visuals"],where+" product visual results")
+    require(set(figures)==set(seen) and set(figures)<=set(expected["figure_ids"]),where+": exact mapped product visual inventory required")
+    for fid,visual in figures.items():
+        fields(visual,"id kind scope evidence_ref",fid+" product visual plan")
+        choice(visual["kind"],{"ACTUAL","CONCEPT"},fid+" product visual evidence type")
+        for name in ("scope","evidence_ref"): string(visual[name],fid+" "+name)
+        result=seen[fid]
+        fields(result,"id kind scope_label_visible evidence_checked capture_ref",fid+" actual product visual")
+        require(result["kind"]==visual["kind"] and result["scope_label_visible"] is True and result["evidence_checked"] is True,
+                fid+": product visual scope/evidence review incomplete")
+        string(result["capture_ref"],fid+" actual product visual capture")
+
+
 def validate_publication_depth(plan, manifest, expected, outputs, required, desk_required=False):
     declared = "publication_depth" in plan or "publication_depth" in manifest
     if not (required or declared or desk_required):
@@ -176,7 +229,8 @@ def validate_publication_depth(plan, manifest, expected, outputs, required, desk
         canonical_sources=indexed(manifest["sources"],"case canonical sources")
     for key,row in planned.items():
         desk_pdf=profile==DESK_RESEARCH_PROFILE and expected[key]["format"]=="PDF"
-        fields(row, "id publication_size pages sections", key + " depth plan")
+        is_pdf=expected[key]["format"]=="PDF"
+        fields(row, "id publication_size pages sections"+(" pdf_layout" if is_pdf else ""), key + " depth plan")
         string(row["publication_size"], key + " exact publication size")
         pages=row["pages"]
         require(type(pages) is list and pages and len(pages)<=5000, key + ": missing planned physical pages or HTML bands")
@@ -246,7 +300,7 @@ def validate_publication_depth(plan, manifest, expected, outputs, required, desk
         require(used_pages==set(page_ids),key+": unmapped planned page/band")
         require(len(set(used_blocks))==len(used_blocks) and set(used_blocks)==set(expected[key]["editorial_block_ids"]),key+": exact editorial block coverage required")
         result=observed[key]
-        fields(result,"id artifact_sha256 publication_size pages sections baseline_disposition baseline_observation approval_ref",key+" depth result")
+        fields(result,"id artifact_sha256 publication_size pages sections baseline_disposition baseline_observation approval_ref"+(" pdf_layout" if is_pdf else ""),key+" depth result")
         require(result["artifact_sha256"]==outputs[key]["artifact_sha256"] and digest(result["artifact_sha256"],key+" exact artifact"),key+": depth artifact digest drift")
         require(result["publication_size"]==row["publication_size"],key+": depth publication size drift")
         disposition=choice(result["baseline_disposition"],{"PRESERVED","IMPROVED","TRADEOFF_ACCEPTED"},key+" depth baseline disposition")
@@ -261,6 +315,8 @@ def validate_publication_depth(plan, manifest, expected, outputs, required, desk
             require(page["word_count"] is None or type(page["word_count"]) is int and 0<=page["word_count"]<=10**9,pid+": descriptive word count or null")
             require(page["pacing_ok"] is True,pid+": artificial pagination or unresolved pacing")
             string(page["break_observation"],pid+" actual page break or band pacing")
+        if is_pdf:
+            validate_pdf_layout(row["pdf_layout"],result["pdf_layout"],page_ids,expected[key],outputs[key],key)
         seen=indexed(result["sections"],key+" observed sections")
         require(set(seen)==set(sections),key+": exact section observations required")
         for sid, section in seen.items():
