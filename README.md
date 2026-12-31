@@ -24,7 +24,7 @@ Use the [research question, challenge and tier guide](templates/research-thesis.
 Use the [analytical quality and outcome receipt](templates/research-quality.md) for claim-level source support, citation correctness/completeness, independent numerical evidence and actual decision outcomes. For a hands-on example of the difference between structural consistency and sound research, run the [analytical challenge benchmark](examples/analytical-benchmark/README.md).
 
 ## Start here
-- [Research evidence](skills/research-evidence/SKILL.md): original sources, claim ledger, publication-ready visual evidence.
+- [Research evidence](skills/research-evidence/SKILL.md): original sources, claim ledger, publication-ready visual evidence; [multilingual source and transcript review](skills/research-evidence/references/multilingual-source-review.md) when working across languages.
 - [Competitive research](skills/competitive-research/SKILL.md): comparable peer cohorts and product/content opportunity analysis.
 - [Content evidence cycle](skills/content-evidence-cycle/SKILL.md): weekly review, original content, revisions and publication proof.
 - [Portfolio handoff](portfolio/HANDOFF.md): current canonical work and next gates.
