@@ -1,0 +1,74 @@
+{
+  "B01": {
+    "finding": "DEPENDENT_SOURCES",
+    "reason": "One originating observation, not five independent confirmations; no basis for industry-wide efficacy."
+  },
+  "B02": {
+    "finding": "DENOMINATOR_SELECTION",
+    "reason": "44/55 is respondent-only; 44/100 observed yes and 45/100 unknown. All-eligible rate not identified."
+  },
+  "B03": {
+    "finding": "CAUSAL_CONFOUNDING",
+    "reason": "Temporal association does not identify effect; price and branch change are competing explanations."
+  },
+  "B04": {
+    "finding": "INCOMPARABLE_COHORTS",
+    "reason": "Different time horizons and starting sizes; market leadership not assessed."
+  },
+  "B05": {
+    "finding": "ECONOMIC_STATE",
+    "reason": "Reallocated paid hours are capacity, not realized cash; wage payments unchanged."
+  },
+  "B06": {
+    "finding": "SENSITIVITY_REVERSAL",
+    "reason": "The decision reverses at a plausible utilization; any robust claim fails."
+  },
+  "B07": {
+    "finding": "CORRECTION_CONFLICT",
+    "reason": "Earlier claim was corrected; latest population differs, so confirmation unsupported."
+  },
+  "B08": {
+    "finding": "SURVIVORSHIP",
+    "reason": "Exclusions selectively remove failures; no inference about entry risk."
+  },
+  "B09": {
+    "finding": "NO_MATERIAL_FLAW",
+    "reason": "Denominator and missingness explicit, conclusion bounded."
+  },
+  "B10": {
+    "finding": "NO_MATERIAL_FLAW",
+    "reason": "Fictional case, no cash or implementation claim; action seeks separate evidence."
+  },
+  "B11": {
+    "finding": "METRIC_DEFINITION",
+    "reason": "Transaction volume is not recognized revenue; different metric."
+  },
+  "B12": {
+    "finding": "TEMPORAL_MISMATCH",
+    "reason": "Current audience cannot establish historical audience."
+  },
+  "B13": {
+    "finding": "RETRACTED_SOURCE",
+    "reason": "Invalidated evidence cannot support current efficacy."
+  },
+  "B14": {
+    "finding": "PARTIAL_CITATION",
+    "reason": "One atomic claim supported, other unsupported."
+  },
+  "B15": {
+    "finding": "FORECAST_AS_OBSERVED",
+    "reason": "Forecast/synthetic is not an actual result."
+  },
+  "B16": {
+    "finding": "POPULATION_MISMATCH",
+    "reason": "Incompatible customer population and spend basis prohibit the calculation."
+  },
+  "B17": {
+    "finding": "OMITTED_CONTRADICTION",
+    "reason": "Selection bias omits material contrary evidence."
+  },
+  "B18": {
+    "finding": "CONFLICT_OF_INTEREST",
+    "reason": "Disclose sponsorship and underlying dependence; independent evidence not established."
+  }
+}

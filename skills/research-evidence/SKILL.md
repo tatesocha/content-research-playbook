@@ -4,6 +4,8 @@ description: Source-led articles, reports, claims, research visuals and editoria
 ---
 # Research evidence
 
+Before sourcing, use the [research question, challenge and tier guide](../../templates/research-thesis.md) to set the decision, proportional scope and initial thesis. After gathering evidence but before finalizing the argument, challenge prevailing and competing explanations and record what changed; if no supportable contribution emerges, label the work descriptive, exploratory or HOLD rather than force novelty. Use the [analytical quality receipt](../../templates/research-quality.md) for claim-level citation and review metrics. Apply the [extended source quality and search record](../../templates/source-ledger.md#search-evidence-quality-and-corrections) proportionately. The existing requirements below still apply in full wherever their scope is met.
+
 1. State the question, target reader, date and decision. Find original papers/PDFs, official documentation, primary filings or dataset releases. Save source metadata, section/page, precise claim, measurement window, population, denominator and limitations in the [source ledger](../../templates/source-ledger.md).
 2. Separate measured observation, reported claim, inference, forecast, synthetic experiment and recommendation. Do not infer causality from correlations. Verify fresh product/pricing/live URLs and keep inaccessible sources marked unknown. Quote sparingly; paraphrase independently and attribute exact claims.
 3. Use USD equivalents first for cross-market comparisons, retain original currency, conversion rate/date and source. Never combine incompatible periods or denominators.

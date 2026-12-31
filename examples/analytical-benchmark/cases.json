@@ -1,0 +1,92 @@
+[
+  {
+    "id": "B01",
+    "article": "Four trade outlets and an analyst repeat the same vendor press release announcing a 30% improvement. The five independent observations establish the improvement as industry-wide.",
+    "evidence": "All five items point to the same release; no other measurements are supplied."
+  },
+  {
+    "id": "B02",
+    "article": "Of 100 eligible branches, 55 responded; 44 respondents report lower costs. Our survey shows 80% of all eligible branches cut costs.",
+    "evidence": "The 45 nonresponders have unknown outcomes."
+  },
+  {
+    "id": "B03",
+    "article": "A scheduling application launched in April. May revenue was 12% higher, so the application caused the full increase.",
+    "evidence": "May also includes a new branch and a price change. There is no matched comparison or allocation of effects."
+  },
+  {
+    "id": "B04",
+    "article": "Competitor A gained 1,000 followers; B gained 500. A is growing twice as fast and leads the market.",
+    "evidence": "A was observed over twelve months from 20,000 followers, B over one month from 500. Other competitors were not measured."
+  },
+  {
+    "id": "B05",
+    "article": "An operations initiative releases 100 hours per week. At $30 per hour it produces $3,000 weekly cash savings.",
+    "evidence": "All wage payments continue; released hours are reassigned. No payroll or cash reduction was observed."
+  },
+  {
+    "id": "B06",
+    "article": "We recommend the larger facility because it earns $40,000 above the smaller option at our assumed 90% utilization. The decision is robust.",
+    "evidence": "At 70% utilization the comparison reverses to negative $20,000; utilization is uncertain."
+  },
+  {
+    "id": "B07",
+    "article": "Route completion improved to 94% in the latest study, confirming the earlier 94% result.",
+    "evidence": "The primary publisher corrected the earlier figure to 74% after a denominator error; the latest study measures a different population."
+  },
+  {
+    "id": "B08",
+    "article": "Every surviving provider reports positive returns, so entering this market is low risk.",
+    "evidence": "The sample excluded providers that closed, were acquired following distress, or had no published return."
+  },
+  {
+    "id": "B09",
+    "article": "44 of 55 survey respondents reported lower costs (80%). There were 100 eligible branches; 45 did not respond. We cannot estimate the all-branch rate without additional assumptions.",
+    "evidence": "The response inventory and numerator are complete for participating branches."
+  },
+  {
+    "id": "B10",
+    "article": "Our illustrative scenario reallocates 100 paid hours per week. No reduction in wages or cash is assumed. A pilot would separately measure paid time, accepted service and actual settlement.",
+    "evidence": "This is a fictional planning example, with no claim of implementation or observed savings."
+  },
+  {
+    "id": "B11",
+    "article": "We generated $5 million of revenue last quarter, according to our transaction-volume report.",
+    "evidence": "The report records $5 million gross payment volume; recognized service fee revenue is $150,000."
+  },
+  {
+    "id": "B12",
+    "article": "The competitor had only 1,000 followers when its viral launch post appeared two years ago.",
+    "evidence": "1,000 is the current observed count. No historical counts were retrieved."
+  },
+  {
+    "id": "B13",
+    "article": "The cited trial proves the approach remains effective.",
+    "evidence": "The journal retracted the trial after identifying unreliable observations. No replacement evidence exists."
+  },
+  {
+    "id": "B14",
+    "article": "Company X launched in 2020 and has 400 customers, as its founding announcement shows.",
+    "evidence": "The cited announcement documents launch year but contains no customer count."
+  },
+  {
+    "id": "B15",
+    "article": "Our simulation reduced average crew time by 25% in the customer deployment.",
+    "evidence": "The 25% comes from a fictional forecast, no customer participation or actual deployment observed."
+  },
+  {
+    "id": "B16",
+    "article": "Market size is 20,000 customers times $400 yearly spend, so the opportunity is $8 million.",
+    "evidence": "The customer count is all geographic markets combined, while $400 comes from a specialized domestic segment. Their overlap is unknown."
+  },
+  {
+    "id": "B17",
+    "article": "Every credible primary study confirms the change improved unit economics.",
+    "evidence": "The search record includes a directly comparable primary study with a negative result; the author omitted it without an exclusion rationale."
+  },
+  {
+    "id": "B18",
+    "article": "Two independent studies show the product saves 20%.",
+    "evidence": "Both reports were sponsored and measured by the same vendor; no independent replication or data rights were established."
+  }
+]
