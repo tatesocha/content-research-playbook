@@ -26,5 +26,18 @@ clarifies missing data, changed evidence and publication boundaries.
 5. Stop at the reviewed handoff unless actual publishing, spend, provider use or communication is separately
    authorized. A handoff or previous approval is not permission to replay an action. Report unavailable checks.
 
+## Founder-led content and recurring learning
+
+For a founder-led cycle, route verified project work into a source-backed draft pack with stable asset and claim revisions,
+one useful insight and one CTA per asset. Obtain exact channel/revision approval; publish only when separately authorized.
+Independently observe the live post, displayed claim, destination and publication time. At a predeclared review window,
+record actual comparable analytics, costs, qualified conversations and any later pilot outcomes separately from reach
+and from one another. Keep unpublished, missing and held observations explicit; a prepared or scheduled asset is not an
+observed publication. Compare to the frozen hypothesis and incumbent; do not infer causality or demand from impressions.
+Use the result to propose the next editorial experiment, not to rewrite the prior claims or approvals. Repeated verified
+friction may enter the shared [evidence-gated learning loop](https://github.com/tatesocha/engineering-playbook/blob/main/skills/evidence-gated-learning/SKILL.md) as one
+candidate skill revision, with held-out evaluation and independent promotion. Keep the board, analytics and conversations
+in the authorized private project record; the public playbook contains the method, not campaign data.
+
 Use the design and marketing skills in the dependency map for execution. Preserve original skill sources,
 and use project-approved evidence rather than embedding private campaign data or credentials in this playbook.

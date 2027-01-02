@@ -16,6 +16,11 @@ revision/channel; publication state and observed receipt/URL/time; estimated vs 
 
 **AI interaction or consequential AI output (when applicable):** exact [design companion pin](dependencies.md); private plan with source/candidate revision, role, affected state/output IDs, claim and actual authority, known/unknown outcome, intended safe next action, preserved input, independent participant observation before hints, first observable misunderstanding and smallest correction, before/after retest and missing boundary. For creative proxy reviews, record hard validity separately from human taste/brand rubric; attractive invalid output stays HOLD, unconventional eligible output not rejected for prettiness alone. Link engineering's existing evaluation/calibration evidence, not a new score. Record actual reviewer and environment; synthetic walkthrough, author or AI-simulated user is not independent human evidence, audience demand or release authority. No contact, provider calls or spend by implication.
 
+**Founder pack (when applicable):** stable pack and claim IDs; approved exact per-channel revision and CTA; separately
+observed live destination and time; predeclared comparison window and denominator; actual reach, engagement and cost;
+qualified conversations and any eventual pilot outcome measured distinctly from reach, with unknowns and attribution limits;
+next falsifiable hypothesis and review date. A prepared pack is not a published pack. Keep participant details private.
+
 **Weekly tally:** planned / reviewed / accepted / held / actually published; actual known total cost and accepted
 denominator; cost per accepted or UNKNOWN/undefined; checked/missed/unknown and last actual observation;
 unaffected work continuing; affected stale derivatives on hold.
