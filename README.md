@@ -15,6 +15,13 @@ Both public pages were retrieved on December 30, 2026. Their publication is obse
 
 **Research** identifies an opportunity and evidence → **[Design](https://github.com/tatesocha/design-skills)** translates it into original creative direction and product experience → **[Engineering](https://github.com/tatesocha/engineering-playbook)** implements, verifies and releases authorized changes → **Research** measures actual outcomes and revises the thesis. Each handoff carries a decision, evidence, uncertainty and a named next gate; none grants deployment or publication authority.
 
+The [Product Management Playbook](https://github.com/tatesocha/product-management-playbook) owns the decision and its
+outcome contract. The shared [evidence-gated learning loop](https://github.com/tatesocha/engineering-playbook/blob/main/skills/evidence-gated-learning/SKILL.md)
+turns verified failures or useful patterns into candidate workflow changes, tests them on untouched work and requires
+independent promotion. For founder-led content, the [content evidence cycle](skills/content-evidence-cycle/SKILL.md)
+connects source evidence to an approved editorial pack, authorized publication, observed analytics and qualified
+conversations, and the next hypothesis. Prepared content is not published, and reach is not business impact.
+
 Start with [AGENTS.md](AGENTS.md); Claude loads [CLAUDE.md](CLAUDE.md). Any other tool can read the same files directly.
 
 ## Choose an appropriate research tier
